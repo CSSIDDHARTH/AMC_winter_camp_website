@@ -18,11 +18,9 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#F8F5EE" />
     <script>
-      // Apply the theme before first paint: saved choice, else the device setting.
+      // Light is the default. Apply a saved dark choice before first paint.
       try {
-        var saved = localStorage.getItem('amc-theme');
-        var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-        if (dark) {
+        if (localStorage.getItem('amc-theme') === 'dark') {
           document.documentElement.classList.add('dark');
           document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0B1220');
         }
