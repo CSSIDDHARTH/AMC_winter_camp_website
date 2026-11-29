@@ -15,11 +15,127 @@
   --color-reef-tint: #FDF1F3;
 }
 
+/*
+ * Theme colours. Each variable is named after its utility and light-theme value,
+ * e.g. bg-[color:var(--bg-fffcf7)]. Edit the dark values in `:root.dark`.
+ */
+:root {
+  --bg-13243c: #13243C;
+  --bg-1e3a5f: #1E3A5F;
+  --bg-cbd8ea: #CBD8EA;
+  --bg-eaf0f8: #EAF0F8;
+  --bg-efe9dc: #EFE9DC;
+  --bg-f0f8f2: #F0F8F2;
+  --bg-f8f5ee: #F8F5EE;
+  --bg-fdf1f3: #FDF1F3;
+  --bg-fff6df: #FFF6DF;
+  --bg-fffcf7: #FFFCF7;
+  --border-1e3a5f: #1E3A5F;
+  --border-a9cdb5: #A9CDB5;
+  --border-c8bfa8: #C8BFA8;
+  --border-cbd8ea: #CBD8EA;
+  --border-cfe3d5: #CFE3D5;
+  --border-d4ccb8: #D4CCB8;
+  --border-ddd4bf: #DDD4BF;
+  --border-e5dec9: #E5DEC9;
+  --border-e8c46a: #E8C46A;
+  --border-efe9dc: #EFE9DC;
+  --border-f3c5ce: #F3C5CE;
+  --divide-efe9dc: #EFE9DC;
+  --from-13243c: #13243C;
+  --from-bfd8f0: #BFD8F0;
+  --from-f8f5ee: #F8F5EE;
+  --from-fffcf7: #FFFCF7;
+  --ring-1e3a5f: #1E3A5F;
+  --ring-offset-f8f5ee: #F8F5EE;
+  --text-13243c: #13243C;
+  --text-1e3a5f: #1E3A5F;
+  --text-1f5133: #1F5133;
+  --text-253852: #253852;
+  --text-2f7d4f: #2F7D4F;
+  --text-33465f: #33465F;
+  --text-4b5e77: #4B5E77;
+  --text-5a4310: #5A4310;
+  --text-5a6c84: #5A6C84;
+  --text-5b1825: #5B1825;
+  --text-7a5a12: #7A5A12;
+  --text-7a8799: #7A8799;
+  --text-8e2236: #8E2236;
+  --text-9a6b00: #9A6B00;
+  --text-b8354b: #B8354B;
+  --text-c8bfa8: #C8BFA8;
+  --to-1e3a5f: #1E3A5F;
+  --to-b8354b: #B8354B;
+  --to-f8f5ee: #F8F5EE;
+  --to-fffcf7: #FFFCF7;
+  --via-1e3a5f: #1E3A5F;
+  --via-dfecf7: #DFECF7;
+  --via-fffcf7: #FFFCF7;
+  --hero-scrim: linear-gradient(102deg, rgba(255,252,247,0.92) 0%, rgba(248,245,238,0.78) 38%, rgba(248,245,238,0.28) 66%, rgba(220,235,248,0.06) 100%);
+  color-scheme: light;
+}
+
+:root.dark {
+  --bg-13243c: #152441;
+  --bg-1e3a5f: #2A4D80;
+  --bg-cbd8ea: #34496D;
+  --bg-eaf0f8: #172844;
+  --bg-efe9dc: #243352;
+  --bg-f0f8f2: #10261C;
+  --bg-f8f5ee: #0B1220;
+  --bg-fdf1f3: #2B1823;
+  --bg-fff6df: #2A2312;
+  --bg-fffcf7: #121D31;
+  --border-1e3a5f: #5F86BC;
+  --border-a9cdb5: #356B4D;
+  --border-c8bfa8: #425472;
+  --border-cbd8ea: #34496D;
+  --border-cfe3d5: #2C5540;
+  --border-d4ccb8: #3C4E6E;
+  --border-ddd4bf: #374867;
+  --border-e5dec9: #2A3A57;
+  --border-e8c46a: #7C6428;
+  --border-efe9dc: #243350;
+  --border-f3c5ce: #6A2F3F;
+  --divide-efe9dc: #243350;
+  --from-13243c: #EAF0FA;
+  --from-bfd8f0: #0A1426;
+  --from-f8f5ee: #0B1220;
+  --from-fffcf7: #121D31;
+  --ring-1e3a5f: #9DC1F2;
+  --ring-offset-f8f5ee: #0B1220;
+  --text-13243c: #EAF0FA;
+  --text-1e3a5f: #9DC1F2;
+  --text-1f5133: #A9DEBD;
+  --text-253852: #CFD9EA;
+  --text-2f7d4f: #6FCF97;
+  --text-33465f: #C5D1E4;
+  --text-4b5e77: #A7B6CD;
+  --text-5a4310: #F0D58C;
+  --text-5a6c84: #94A6C0;
+  --text-5b1825: #FFC7D0;
+  --text-7a5a12: #F0D58C;
+  --text-7a8799: #8797AE;
+  --text-8e2236: #FFB3BF;
+  --text-9a6b00: #EFC257;
+  --text-b8354b: #FF8C9E;
+  --text-c8bfa8: #4B5D7C;
+  --to-1e3a5f: #5F86BC;
+  --to-b8354b: #FF8C9E;
+  --to-f8f5ee: #0B1220;
+  --to-fffcf7: #121D31;
+  --via-1e3a5f: #9DC1F2;
+  --via-dfecf7: #0E1A30;
+  --via-fffcf7: #121D31;
+  --hero-scrim: linear-gradient(102deg, rgba(11,18,32,0.94) 0%, rgba(11,18,32,0.82) 38%, rgba(11,18,32,0.45) 66%, rgba(11,18,32,0.25) 100%);
+  color-scheme: dark;
+}
+
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: #F8F5EE;
-    color: #13243C;
+    background-color: var(--bg-f8f5ee);
+    color: var(--text-13243c);
     scroll-behavior: smooth;
   }
 
@@ -41,4 +157,29 @@
     linear-gradient(to right, rgba(30, 58, 95, 0.04) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(30, 58, 95, 0.04) 1px, transparent 1px);
   background-size: 24px 24px;
+}
+
+/* Dark theme treatment for artwork drawn for a light background. */
+.dark .theme-line-art svg {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+.dark .theme-backdrop svg {
+  filter: invert(1) hue-rotate(180deg);
+  opacity: 0.55;
+}
+
+.dark .theme-sky {
+  filter: brightness(0.3) saturate(0.85);
+}
+
+.dark .theme-clouds {
+  opacity: 0.12;
+}
+
+.dark .blueprint-grid,
+.dark .blueprint-grid-fine {
+  background-image:
+    linear-gradient(to right, rgba(157, 193, 242, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(157, 193, 242, 0.07) 1px, transparent 1px);
 }

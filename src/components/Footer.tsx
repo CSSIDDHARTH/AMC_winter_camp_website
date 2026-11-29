@@ -9,7 +9,7 @@ const OFFICIAL_LINKS = {
 
 export function Footer() {
   return (
-    <footer className="border-t border-[#243B5C] bg-[#13243C] text-[#F8F5EE]">
+    <footer className="border-t border-[#243B5C] bg-[color:var(--bg-13243c)] text-[#F8F5EE]">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
           <div className="flex items-start gap-4">

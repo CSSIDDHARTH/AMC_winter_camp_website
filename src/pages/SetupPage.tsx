@@ -184,19 +184,19 @@ export function SetupPage() {
   const completedStages = stageProgress.filter((s) => stepVerified[s.key]).length;
 
   return (
-    <div className="min-h-[calc(100vh-12rem)] bg-[#F8F5EE]">
+    <div className="min-h-[calc(100vh-12rem)] bg-[color:var(--bg-f8f5ee)]">
       {/* 1. Welcome & Introduction Header */}
-      <div className="border-b border-[#E5DEC9] bg-[#FFFCF7]">
+      <div className="border-b border-[color:var(--border-e5dec9)] bg-[color:var(--bg-fffcf7)]">
         <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
           <Link
             to="/"
-            className="mb-6 inline-flex items-center gap-2 text-xs font-medium text-[#5A6C84] transition-colors hover:text-[#B8354B]"
+            className="mb-6 inline-flex items-center gap-2 text-xs font-medium text-[color:var(--text-5a6c84)] transition-colors hover:text-[color:var(--text-b8354b)]"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Back to Home</span>
           </Link>
 
-          <div className="rounded-2xl bg-[#13243C] p-5 sm:p-8">
+          <div className="rounded-2xl bg-[color:var(--bg-13243c)] p-5 sm:p-8">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div className="space-y-3">
                 <div className="flex flex-wrap items-center gap-2.5 text-xs font-semibold">
@@ -212,7 +212,7 @@ export function SetupPage() {
                 </h1>
               </div>
 
-              <span className="inline-flex shrink-0 rounded-md bg-[#FFFCF7]">
+              <span className="inline-flex shrink-0 rounded-md bg-[color:var(--bg-fffcf7)]">
                 <StatusBadge released={preCamp.released} />
               </span>
             </div>
@@ -229,7 +229,7 @@ export function SetupPage() {
                       className={`flex w-full items-center gap-4 rounded-xl border p-4 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F48B9B] ${
                         isDone
                           ? 'border-[#6FBF8E] bg-[#1F5133]'
-                          : 'border-[#3A567D] bg-[#1E3A5F] hover:border-[#F48B9B]'
+                          : 'border-[#3A567D] bg-[color:var(--bg-1e3a5f)] hover:border-[#F48B9B]'
                       }`}
                     >
                       <span
@@ -270,8 +270,8 @@ export function SetupPage() {
             </div>
           </div>
 
-          <div className="mt-6 max-w-3xl space-y-3 text-sm leading-relaxed text-[#33465F] sm:text-base">
-            <p className="font-display text-lg font-bold text-[#13243C]">
+          <div className="mt-6 max-w-3xl space-y-3 text-sm leading-relaxed text-[color:var(--text-33465f)] sm:text-base">
+            <p className="font-display text-lg font-bold text-[color:var(--text-13243c)]">
               Welcome to the AMC Winter Camp 2026!
             </p>
             <p>
@@ -288,7 +288,7 @@ export function SetupPage() {
               proceeding.
             </p>
           </div>
-          <p className="mt-4 flex max-w-3xl items-start gap-3 rounded-xl border border-[#E8C46A] bg-[#FFF6DF] p-4 text-sm font-semibold text-[#5A4310]">
+          <p className="mt-4 flex max-w-3xl items-start gap-3 rounded-xl border border-[color:var(--border-e8c46a)] bg-[color:var(--bg-fff6df)] p-4 text-sm font-semibold text-[color:var(--text-5a4310)]">
             <Calendar className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
             <span>
               The Winter Camp begins on November 30, 2026, and Week 1 starts on December 2. Please
@@ -299,9 +299,9 @@ export function SetupPage() {
           {/* Table of Contents */}
           <nav
             aria-label="Setup page table of contents"
-            className="mt-6 flex flex-wrap items-center gap-2 border-t border-[#EFE9DC] pt-6"
+            className="mt-6 flex flex-wrap items-center gap-2 border-t border-[color:var(--border-efe9dc)] pt-6"
           >
-            <span className="mr-1 font-mono text-[11px] font-semibold text-[#5A6C84] uppercase">
+            <span className="mr-1 font-mono text-[11px] font-semibold text-[color:var(--text-5a6c84)] uppercase">
               Jump to:
             </span>
             {TOC_ITEMS.map((item) => (
@@ -309,7 +309,7 @@ export function SetupPage() {
                 key={item.id}
                 type="button"
                 onClick={() => scrollToSection(item.id)}
-                className="rounded-full border border-[#E5DEC9] bg-[#FFFCF7] px-3.5 py-1.5 text-xs font-medium text-[#33465F] transition-colors hover:border-[#DE546A] hover:bg-[#FDF1F3] hover:text-[#B8354B] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A5F]"
+                className="rounded-full border border-[color:var(--border-e5dec9)] bg-[color:var(--bg-fffcf7)] px-3.5 py-1.5 text-xs font-medium text-[color:var(--text-33465f)] transition-colors hover:border-[#DE546A] hover:bg-[color:var(--bg-fdf1f3)] hover:text-[color:var(--text-b8354b)] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--ring-1e3a5f)]"
               >
                 {item.label}
               </button>
@@ -327,7 +327,7 @@ export function SetupPage() {
           eyebrow="PREPARATION GUIDELINES"
           title={
             <>
-              Before You <span className="text-[#B8354B]">Begin</span>
+              Before You <span className="text-[color:var(--text-b8354b)]">Begin</span>
             </>
           }
           intro={<p>Please keep the following in mind:</p>}
@@ -336,20 +336,20 @@ export function SetupPage() {
             {BEFORE_YOU_BEGIN_ITEMS.map(({ icon: Icon, text }) => (
               <li
                 key={text}
-                className="flex items-center gap-4 rounded-xl border border-[#E5DEC9] bg-[#F8F5EE] p-4"
+                className="flex items-center gap-4 rounded-xl border border-[color:var(--border-e5dec9)] bg-[color:var(--bg-f8f5ee)] p-4"
               >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#EAF0F8] text-[#1E3A5F]">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[color:var(--bg-eaf0f8)] text-[color:var(--text-1e3a5f)]">
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </span>
-                <span className="text-sm leading-relaxed text-[#33465F]">{text}</span>
+                <span className="text-sm leading-relaxed text-[color:var(--text-33465f)]">{text}</span>
               </li>
             ))}
           </ul>
 
-          <div className="mt-5 flex items-start gap-3 rounded-xl border border-[#E8C46A] bg-[#FFF6DF] px-4 py-3.5 text-sm text-[#5A4310]">
+          <div className="mt-5 flex items-start gap-3 rounded-xl border border-[color:var(--border-e8c46a)] bg-[color:var(--bg-fff6df)] px-4 py-3.5 text-sm text-[color:var(--text-5a4310)]">
             <Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
             <p>
-              <strong className="font-semibold text-[#13243C]">Important:</strong> The
+              <strong className="font-semibold text-[color:var(--text-13243c)]">Important:</strong> The
               installation guides are hosted on the official AMC GitHub repository. Each guide opens
               in a new tab so you can keep this checklist open while following the instructions.
             </p>
@@ -367,7 +367,7 @@ export function SetupPage() {
             icon={Box}
             completed={stepVerified.cad}
           >
-            <div className="space-y-3 text-sm leading-relaxed text-[#33465F] sm:text-base">
+            <div className="space-y-3 text-sm leading-relaxed text-[color:var(--text-33465f)] sm:text-base">
               <p>
                 CAD software allows engineers to create precise 3D models of mechanical components
                 and assemblies.
@@ -385,7 +385,7 @@ export function SetupPage() {
 
             <StepTimeline steps={CAD_STEPS} />
 
-            <div className="flex items-start gap-3 rounded-xl border border-[#E8C46A] bg-[#FFF6DF] px-4 py-3.5 text-sm text-[#5A4310]">
+            <div className="flex items-start gap-3 rounded-xl border border-[color:var(--border-e8c46a)] bg-[color:var(--bg-fff6df)] px-4 py-3.5 text-sm text-[color:var(--text-5a4310)]">
               <Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
               <p>
                 SolidWorks is primarily intended for Windows. macOS users should follow the
@@ -395,7 +395,7 @@ export function SetupPage() {
             </div>
 
             <div className="space-y-2.5">
-              <p className="font-mono text-xs font-semibold tracking-wider text-[#5A6C84] uppercase">
+              <p className="font-mono text-xs font-semibold tracking-wider text-[color:var(--text-5a6c84)] uppercase">
                 Installation Guide
               </p>
               <div>
@@ -427,7 +427,7 @@ export function SetupPage() {
             accent="coral"
             completed={stepVerified.ubuntu}
           >
-            <div className="space-y-3 text-sm leading-relaxed text-[#33465F] sm:text-base">
+            <div className="space-y-3 text-sm leading-relaxed text-[color:var(--text-33465f)] sm:text-base">
               <p>
                 ROS 2 is commonly developed and used in Linux environments. For this Winter Camp, we
                 will use Ubuntu 22.04 LTS as the reference operating system for our ROS 2 learning
@@ -437,7 +437,7 @@ export function SetupPage() {
                 If you currently use Windows or macOS, follow the appropriate guide below to prepare
                 a compatible Ubuntu environment.
               </p>
-              <p className="font-medium text-[#13243C]">
+              <p className="font-medium text-[color:var(--text-13243c)]">
                 Choose the instructions based on your computer&apos;s operating system. Do not
                 follow both guides.
               </p>
@@ -468,7 +468,7 @@ export function SetupPage() {
             completed={stepVerified.ros2}
             isLast
           >
-            <div className="space-y-3 text-sm leading-relaxed text-[#33465F] sm:text-base">
+            <div className="space-y-3 text-sm leading-relaxed text-[color:var(--text-33465f)] sm:text-base">
               <p>
                 Robot Operating System 2 (ROS 2) is a framework used to develop robotics software.
               </p>
@@ -485,7 +485,7 @@ export function SetupPage() {
             <StepTimeline steps={ROS2_STEPS} />
 
             <div className="space-y-2.5">
-              <p className="font-mono text-xs font-semibold tracking-wider text-[#5A6C84] uppercase">
+              <p className="font-mono text-xs font-semibold tracking-wider text-[color:var(--text-5a6c84)] uppercase">
                 Installation Guide
               </p>
               <div>

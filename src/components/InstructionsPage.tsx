@@ -10,8 +10,8 @@ interface InstructionsPageProps {
 export function InstructionsPage({ content }: InstructionsPageProps) {
   if (!content) {
     return (
-      <div className="rounded-xl border border-[#E5DEC9] bg-[#FFFCF7] p-8 text-center">
-        <p className="text-sm text-[#4B5E77]">
+      <div className="rounded-xl border border-[color:var(--border-e5dec9)] bg-[color:var(--bg-fffcf7)] p-8 text-center">
+        <p className="text-sm text-[color:var(--text-4b5e77)]">
           Instructions content module has not been published yet.
         </p>
       </div>
@@ -39,9 +39,9 @@ export function InstructionsPage({ content }: InstructionsPageProps) {
             <section
               key={sec.id}
               id={sec.id}
-              className="rounded-xl border border-[#E5DEC9] bg-[#FFFCF7] p-6 shadow-xs sm:p-8"
+              className="rounded-xl border border-[color:var(--border-e5dec9)] bg-[color:var(--bg-fffcf7)] p-6 shadow-xs sm:p-8"
             >
-              <h2 className="font-display mb-4 border-b border-[#E5DEC9] pb-3 text-xl font-semibold text-[#13243C]">
+              <h2 className="font-display mb-4 border-b border-[color:var(--border-e5dec9)] pb-3 text-xl font-semibold text-[color:var(--text-13243c)]">
                 {sec.title}
               </h2>
               <MarkdownRenderer content={sec.body} />
@@ -50,15 +50,15 @@ export function InstructionsPage({ content }: InstructionsPageProps) {
       )}
 
       {content.videos && content.videos.length > 0 && (
-        <section className="rounded-xl border border-[#E5DEC9] bg-[#FFFCF7] p-6 shadow-xs sm:p-8">
-          <h2 className="font-display mb-4 flex items-center gap-2 border-b border-[#E5DEC9] pb-3 text-xl font-semibold text-[#13243C]">
+        <section className="rounded-xl border border-[color:var(--border-e5dec9)] bg-[color:var(--bg-fffcf7)] p-6 shadow-xs sm:p-8">
+          <h2 className="font-display mb-4 flex items-center gap-2 border-b border-[color:var(--border-e5dec9)] pb-3 text-xl font-semibold text-[color:var(--text-13243c)]">
             <PlayCircle className="h-5 w-5 text-[#DE546A]" aria-hidden="true" />
             <span>Video Walkthroughs</span>
           </h2>
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {content.videos.map((video) => (
               <div key={video.embedUrl} className="space-y-2">
-                <div className="aspect-video overflow-hidden rounded-lg border border-[#E5DEC9] bg-[#F8F5EE]">
+                <div className="aspect-video overflow-hidden rounded-lg border border-[color:var(--border-e5dec9)] bg-[color:var(--bg-f8f5ee)]">
                   <iframe
                     src={video.embedUrl}
                     title={video.title}
@@ -67,8 +67,8 @@ export function InstructionsPage({ content }: InstructionsPageProps) {
                     allowFullScreen
                   />
                 </div>
-                <p className="text-sm font-medium text-[#13243C]">{video.title}</p>
-                {video.caption && <p className="text-xs text-[#4B5E77]">{video.caption}</p>}
+                <p className="text-sm font-medium text-[color:var(--text-13243c)]">{video.title}</p>
+                {video.caption && <p className="text-xs text-[color:var(--text-4b5e77)]">{video.caption}</p>}
               </div>
             ))}
           </div>
@@ -76,8 +76,8 @@ export function InstructionsPage({ content }: InstructionsPageProps) {
       )}
 
       {content.downloads && content.downloads.length > 0 && (
-        <section className="rounded-xl border border-[#E5DEC9] bg-[#FFFCF7] p-6 shadow-xs sm:p-8">
-          <h2 className="font-display mb-4 border-b border-[#E5DEC9] pb-3 text-xl font-semibold text-[#13243C]">
+        <section className="rounded-xl border border-[color:var(--border-e5dec9)] bg-[color:var(--bg-fffcf7)] p-6 shadow-xs sm:p-8">
+          <h2 className="font-display mb-4 border-b border-[color:var(--border-e5dec9)] pb-3 text-xl font-semibold text-[color:var(--text-13243c)]">
             Downloadable Resources
           </h2>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -86,15 +86,15 @@ export function InstructionsPage({ content }: InstructionsPageProps) {
                 key={res.href}
                 href={res.href}
                 download
-                className="flex items-start justify-between gap-4 rounded-lg border border-[#E5DEC9] bg-[#F8F5EE] p-4 transition-colors hover:border-[#DE546A]"
+                className="flex items-start justify-between gap-4 rounded-lg border border-[color:var(--border-e5dec9)] bg-[color:var(--bg-f8f5ee)] p-4 transition-colors hover:border-[#DE546A]"
               >
                 <div>
-                  <p className="text-sm font-medium text-[#13243C]">{res.label}</p>
+                  <p className="text-sm font-medium text-[color:var(--text-13243c)]">{res.label}</p>
                   {res.description && (
-                    <p className="mt-1 text-xs text-[#4B5E77]">{res.description}</p>
+                    <p className="mt-1 text-xs text-[color:var(--text-4b5e77)]">{res.description}</p>
                   )}
                 </div>
-                <Download className="h-4 w-4 text-[#1E3A5F] shrink-0 mt-0.5" aria-hidden="true" />
+                <Download className="h-4 w-4 text-[color:var(--text-1e3a5f)] shrink-0 mt-0.5" aria-hidden="true" />
               </a>
             ))}
           </div>

@@ -8,16 +8,16 @@ export const ACCENTS: Record<
   { card: string; header: string; badge: string; label: string }
 > = {
   navy: {
-    card: 'border-[#1E3A5F]/25',
-    header: 'bg-[#EAF0F8]',
-    badge: 'bg-[#1E3A5F]',
-    label: 'text-[#1E3A5F]',
+    card: 'border-[color:var(--border-1e3a5f)]/25',
+    header: 'bg-[color:var(--bg-eaf0f8)]',
+    badge: 'bg-[color:var(--bg-1e3a5f)]',
+    label: 'text-[color:var(--text-1e3a5f)]',
   },
   coral: {
     card: 'border-[#DE546A]/35',
-    header: 'bg-[#FDF1F3]',
+    header: 'bg-[color:var(--bg-fdf1f3)]',
     badge: 'bg-[#B8354B]',
-    label: 'text-[#B8354B]',
+    label: 'text-[color:var(--text-b8354b)]',
   },
 };
 
@@ -47,7 +47,7 @@ export function SectionCard({
   return (
     <section
       id={id}
-      className={`scroll-mt-24 overflow-hidden rounded-2xl border-2 bg-[#FFFCF7] shadow-xs ${colors.card}`}
+      className={`scroll-mt-24 overflow-hidden rounded-2xl border-2 bg-[color:var(--bg-fffcf7)] shadow-xs ${colors.card}`}
     >
       <div className={`px-5 py-5 sm:px-8 ${colors.header}`}>
         <div className="flex flex-wrap items-center justify-between gap-4">
@@ -61,14 +61,14 @@ export function SectionCard({
               <p className={`font-mono text-xs font-semibold tracking-wider ${colors.label}`}>
                 {eyebrow}
               </p>
-              <h2 className="font-display text-xl font-extrabold tracking-[-0.02em] text-[#13243C] sm:text-2xl">
+              <h2 className="font-display text-xl font-extrabold tracking-[-0.02em] text-[color:var(--text-13243c)] sm:text-2xl">
                 {title}
               </h2>
             </div>
           </div>
           {aside}
         </div>
-        {intro && <div className="mt-3 space-y-2 text-sm leading-relaxed text-[#33465F]">{intro}</div>}
+        {intro && <div className="mt-3 space-y-2 text-sm leading-relaxed text-[color:var(--text-33465f)]">{intro}</div>}
       </div>
       <div className="p-5 sm:p-8">{children}</div>
     </section>

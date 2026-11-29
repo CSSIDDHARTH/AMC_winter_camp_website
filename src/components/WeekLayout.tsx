@@ -21,12 +21,12 @@ const TABS: { key: WeekSection; label: string; icon: typeof BookOpen }[] = [
 
 export function WeekLayout({ week, section, content }: WeekLayoutProps) {
   return (
-    <div className="min-h-[calc(100vh-12rem)] bg-[#F8F5EE]">
-      <div className="border-b border-[#E5DEC9] bg-[#FFFCF7]">
+    <div className="min-h-[calc(100vh-12rem)] bg-[color:var(--bg-f8f5ee)]">
+      <div className="border-b border-[color:var(--border-e5dec9)] bg-[color:var(--bg-fffcf7)]">
         <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
           <Link
             to="/"
-            className="mb-6 inline-flex items-center gap-2 text-xs font-medium text-[#5A6C84] transition-colors hover:text-[#B8354B]"
+            className="mb-6 inline-flex items-center gap-2 text-xs font-medium text-[color:var(--text-5a6c84)] transition-colors hover:text-[color:var(--text-b8354b)]"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Back to Home</span>
@@ -34,14 +34,14 @@ export function WeekLayout({ week, section, content }: WeekLayoutProps) {
 
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="space-y-2">
-              <p className="font-mono text-xs font-semibold tracking-wider text-[#B8354B]">
-                WEEK 0{week.id} <span className="text-[#C8BFA8]">·</span>{' '}
-                <span className="text-[#5A6C84]">{week.dateRange}</span>
+              <p className="font-mono text-xs font-semibold tracking-wider text-[color:var(--text-b8354b)]">
+                WEEK 0{week.id} <span className="text-[color:var(--text-c8bfa8)]">·</span>{' '}
+                <span className="text-[color:var(--text-5a6c84)]">{week.dateRange}</span>
               </p>
-              <h1 className="font-display text-3xl font-extrabold tracking-[-0.025em] text-[#13243C] sm:text-4xl">
+              <h1 className="font-display text-3xl font-extrabold tracking-[-0.025em] text-[color:var(--text-13243c)] sm:text-4xl">
                 {week.title}
               </h1>
-              <p className="max-w-2xl text-sm text-[#4B5E77]">{week.description}</p>
+              <p className="max-w-2xl text-sm text-[color:var(--text-4b5e77)]">{week.description}</p>
             </div>
             <StatusBadge released={week.released} />
           </div>
@@ -56,8 +56,8 @@ export function WeekLayout({ week, section, content }: WeekLayoutProps) {
                   className={({ isActive }) =>
                     `inline-flex items-center gap-2 rounded-md border px-4 py-2 text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
                       isActive
-                        ? 'border-[#F3C5CE] bg-[#FDF1F3] text-[#B8354B]'
-                        : 'border-[#E5DEC9] bg-[#FFFCF7] text-[#4B5E77] hover:border-[#DE546A]/60 hover:text-[#13243C]'
+                        ? 'border-[color:var(--border-f3c5ce)] bg-[color:var(--bg-fdf1f3)] text-[color:var(--text-b8354b)]'
+                        : 'border-[color:var(--border-e5dec9)] bg-[color:var(--bg-fffcf7)] text-[color:var(--text-4b5e77)] hover:border-[#DE546A]/60 hover:text-[color:var(--text-13243c)]'
                     }`
                   }
                 >

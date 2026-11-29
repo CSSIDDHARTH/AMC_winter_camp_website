@@ -32,7 +32,7 @@ export function SetupStep({
       {!isLast && (
         <div
           aria-hidden="true"
-          className="absolute top-11 -bottom-10 left-[19px] hidden w-0.5 bg-[#CBD8EA] sm:block"
+          className="absolute top-11 -bottom-10 left-[19px] hidden w-0.5 bg-[color:var(--bg-cbd8ea)] sm:block"
         />
       )}
 
@@ -42,7 +42,7 @@ export function SetupStep({
         className={`absolute top-5 left-0 hidden h-10 w-10 items-center justify-center rounded-full border-2 font-mono text-sm font-bold tabular-nums transition-colors sm:flex ${
           completed
             ? 'border-[#2F7D4F] bg-[#2F7D4F] text-[#FFFCF7]'
-            : 'border-[#DE546A] bg-[#FFFCF7] text-[#1E3A5F]'
+            : 'border-[#DE546A] bg-[color:var(--bg-fffcf7)] text-[color:var(--text-1e3a5f)]'
         }`}
       >
         {completed ? <Check className="h-4 w-4" /> : stepNumber}
@@ -50,13 +50,13 @@ export function SetupStep({
 
       {/* Step Card Container */}
       <div
-        className={`overflow-hidden rounded-2xl border-2 bg-[#FFFCF7] shadow-xs ${
-          completed ? 'border-[#A9CDB5]' : colors.card
+        className={`overflow-hidden rounded-2xl border-2 bg-[color:var(--bg-fffcf7)] shadow-xs ${
+          completed ? 'border-[color:var(--border-a9cdb5)]' : colors.card
         }`}
       >
         <div
           className={`flex items-start gap-4 px-5 py-5 sm:px-8 ${
-            completed ? 'bg-[#F0F8F2]' : colors.header
+            completed ? 'bg-[color:var(--bg-f0f8f2)]' : colors.header
           }`}
         >
           <span
@@ -78,7 +78,7 @@ export function SetupStep({
                 </span>
               )}
             </div>
-            <h2 className="font-display mt-1 text-xl font-extrabold tracking-[-0.02em] text-balance text-[#13243C] sm:text-2xl">
+            <h2 className="font-display mt-1 text-xl font-extrabold tracking-[-0.02em] text-balance text-[color:var(--text-13243c)] sm:text-2xl">
               {stepNumber} — {heading}
             </h2>
           </div>

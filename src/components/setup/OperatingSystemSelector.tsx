@@ -20,24 +20,24 @@ export function OperatingSystemSelector() {
     <div className="space-y-6">
       <div className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h3 className="font-display text-lg font-bold text-[#13243C]">
+          <h3 className="font-display text-lg font-bold text-[color:var(--text-13243c)]">
             Operating System Selection
           </h3>
 
           <div
             role="tablist"
             aria-label="Choose your computer operating system"
-            className="inline-flex rounded-lg border border-[#E5DEC9] bg-[#F8F5EE] p-1"
+            className="inline-flex rounded-lg border border-[color:var(--border-e5dec9)] bg-[color:var(--bg-f8f5ee)] p-1"
           >
             <button
               type="button"
               role="tab"
               aria-selected={selectedOs === 'windows'}
               onClick={() => setSelectedOs('windows')}
-              className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A5F] ${
+              className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--ring-1e3a5f)] ${
                 selectedOs === 'windows'
-                  ? 'bg-[#1E3A5F] text-[#FFFCF7]'
-                  : 'text-[#4B5E77] hover:text-[#13243C]'
+                  ? 'bg-[color:var(--bg-1e3a5f)] text-[#FFFCF7]'
+                  : 'text-[color:var(--text-4b5e77)] hover:text-[color:var(--text-13243c)]'
               }`}
             >
               Windows Laptop / PC
@@ -47,10 +47,10 @@ export function OperatingSystemSelector() {
               role="tab"
               aria-selected={selectedOs === 'macos'}
               onClick={() => setSelectedOs('macos')}
-              className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A5F] ${
+              className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--ring-1e3a5f)] ${
                 selectedOs === 'macos'
-                  ? 'bg-[#1E3A5F] text-[#FFFCF7]'
-                  : 'text-[#4B5E77] hover:text-[#13243C]'
+                  ? 'bg-[color:var(--bg-1e3a5f)] text-[#FFFCF7]'
+                  : 'text-[color:var(--text-4b5e77)] hover:text-[color:var(--text-13243c)]'
               }`}
             >
               MacBook / macOS
@@ -64,17 +64,17 @@ export function OperatingSystemSelector() {
             onClick={() => setSelectedOs('windows')}
             className={`flex flex-col justify-between rounded-xl border-2 p-5 transition-all cursor-pointer ${
               selectedOs === 'windows'
-                ? 'border-[#DE546A] bg-[#FDF1F3]/60 shadow-md shadow-[#DE546A]/10'
-                : 'border-[#E5DEC9] bg-[#F8F5EE]/70 opacity-85 hover:opacity-100'
+                ? 'border-[#DE546A] bg-[color:var(--bg-fdf1f3)]/60 shadow-md shadow-[#DE546A]/10'
+                : 'border-[color:var(--border-e5dec9)] bg-[color:var(--bg-f8f5ee)]/70 opacity-85 hover:opacity-100'
             }`}
           >
             <div className="space-y-3">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#13243C] text-[#F48B9B]">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[color:var(--bg-13243c)] text-[#F48B9B]">
                     <Laptop className="h-6 w-6" aria-hidden="true" />
                   </div>
-                  <h4 className="font-display text-base font-bold text-[#13243C]">
+                  <h4 className="font-display text-base font-bold text-[color:var(--text-13243c)]">
                     Windows Laptop / PC
                   </h4>
                 </div>
@@ -85,7 +85,7 @@ export function OperatingSystemSelector() {
                 )}
               </div>
 
-              <div className="space-y-2.5 text-sm leading-relaxed text-[#33465F]">
+              <div className="space-y-2.5 text-sm leading-relaxed text-[color:var(--text-33465f)]">
                 <p>
                   If your laptop currently runs Windows, follow our Windows-to-Ubuntu installation
                   guide.
@@ -102,7 +102,7 @@ export function OperatingSystemSelector() {
               </div>
             </div>
 
-            <div className="mt-5 pt-4 border-t border-[#E5DEC9]">
+            <div className="mt-5 pt-4 border-t border-[color:var(--border-e5dec9)]">
               <InstallationGuideLink
                 label={INSTALLATION_GUIDES.ubuntuWindows.label}
                 url={INSTALLATION_GUIDES.ubuntuWindows.url}
@@ -116,17 +116,17 @@ export function OperatingSystemSelector() {
             onClick={() => setSelectedOs('macos')}
             className={`flex flex-col justify-between rounded-xl border-2 p-5 transition-all cursor-pointer ${
               selectedOs === 'macos'
-                ? 'border-[#DE546A] bg-[#FDF1F3]/60 shadow-md shadow-[#DE546A]/10'
-                : 'border-[#E5DEC9] bg-[#F8F5EE]/70 opacity-85 hover:opacity-100'
+                ? 'border-[#DE546A] bg-[color:var(--bg-fdf1f3)]/60 shadow-md shadow-[#DE546A]/10'
+                : 'border-[color:var(--border-e5dec9)] bg-[color:var(--bg-f8f5ee)]/70 opacity-85 hover:opacity-100'
             }`}
           >
             <div className="space-y-3">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#13243C] text-[#F48B9B]">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[color:var(--bg-13243c)] text-[#F48B9B]">
                     <Apple className="h-6 w-6" aria-hidden="true" />
                   </div>
-                  <h4 className="font-display text-base font-bold text-[#13243C]">
+                  <h4 className="font-display text-base font-bold text-[color:var(--text-13243c)]">
                     MacBook / macOS
                   </h4>
                 </div>
@@ -137,7 +137,7 @@ export function OperatingSystemSelector() {
                 )}
               </div>
 
-              <div className="space-y-2.5 text-sm leading-relaxed text-[#33465F]">
+              <div className="space-y-2.5 text-sm leading-relaxed text-[color:var(--text-33465f)]">
                 <p>If you use a MacBook, follow the dedicated macOS guide.</p>
                 <p>
                   Ubuntu installation methods differ depending on whether your Mac uses an Intel
@@ -149,16 +149,16 @@ export function OperatingSystemSelector() {
                 </p>
               </div>
 
-              <p className="rounded-lg border border-[#E5DEC9] bg-[#FFFCF7] px-3.5 py-2.5 text-xs leading-relaxed text-[#4B5E77]">
+              <p className="rounded-lg border border-[color:var(--border-e5dec9)] bg-[color:var(--bg-fffcf7)] px-3.5 py-2.5 text-xs leading-relaxed text-[color:var(--text-4b5e77)]">
                 To check your Mac&apos;s processor, open{' '}
-                <span className="font-semibold text-[#13243C]">
+                <span className="font-semibold text-[color:var(--text-13243c)]">
                   Apple Menu → About This Mac
                 </span>
                 . Look for the Chip or Processor information.
               </p>
             </div>
 
-            <div className="mt-5 pt-4 border-t border-[#E5DEC9]">
+            <div className="mt-5 pt-4 border-t border-[color:var(--border-e5dec9)]">
               <InstallationGuideLink
                 label={INSTALLATION_GUIDES.ubuntuMac.label}
                 url={INSTALLATION_GUIDES.ubuntuMac.url}
@@ -170,7 +170,7 @@ export function OperatingSystemSelector() {
       </div>
 
       {/* Important Warning: Read Before Installing Ubuntu */}
-      <div className="overflow-hidden rounded-xl border-2 border-[#E8C46A] bg-[#FFF6DF]">
+      <div className="overflow-hidden rounded-xl border-2 border-[color:var(--border-e8c46a)] bg-[color:var(--bg-fff6df)]">
         <div className="flex items-center gap-3 bg-[#F7D58B] px-5 py-3.5">
           <AlertTriangle className="h-6 w-6 shrink-0 text-[#13243C]" aria-hidden="true" />
           <h4 className="font-display text-base font-bold text-[#13243C] sm:text-lg">
@@ -178,18 +178,18 @@ export function OperatingSystemSelector() {
           </h4>
         </div>
         <div className="space-y-4 p-5 sm:p-6">
-          <p className="text-sm leading-relaxed text-[#5A4310]">
+          <p className="text-sm leading-relaxed text-[color:var(--text-5a4310)]">
             Installing or dual-booting an operating system may involve modifying disk partitions
             and boot settings.
           </p>
-          <p className="text-sm font-semibold text-[#13243C]">Before proceeding:</p>
+          <p className="text-sm font-semibold text-[color:var(--text-13243c)]">Before proceeding:</p>
           <ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
             {WARNING_POINTS.map((point) => (
               <li
                 key={point}
-                className="flex items-start gap-3 rounded-lg border border-[#E8C46A] bg-[#FFFCF7] p-3 text-sm leading-relaxed text-[#33465F]"
+                className="flex items-start gap-3 rounded-lg border border-[color:var(--border-e8c46a)] bg-[color:var(--bg-fffcf7)] p-3 text-sm leading-relaxed text-[color:var(--text-33465f)]"
               >
-                <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#9A6B00]" aria-hidden="true" />
+                <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[color:var(--text-9a6b00)]" aria-hidden="true" />
                 <span>{point}</span>
               </li>
             ))}

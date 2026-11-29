@@ -34,7 +34,7 @@ export function SetupChecklist({
       eyebrow="FINAL SETUP CHECKLIST"
       title={
         <>
-          Ready for <span className="text-[#B8354B]">Winter Camp?</span>
+          Ready for <span className="text-[color:var(--text-b8354b)]">Winter Camp?</span>
         </>
       }
       intro={<p>Before December 2, make sure you have completed the following preparations.</p>}
@@ -43,7 +43,7 @@ export function SetupChecklist({
           type="button"
           onClick={onReset}
           disabled={completedCount === 0}
-          className="inline-flex items-center gap-1.5 rounded-md border border-[#E5DEC9] bg-[#FFFCF7] px-3 py-1.5 text-xs font-medium text-[#33465F] transition-colors hover:border-[#DE546A] hover:text-[#B8354B] disabled:opacity-45 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A5F]"
+          className="inline-flex items-center gap-1.5 rounded-md border border-[color:var(--border-e5dec9)] bg-[color:var(--bg-fffcf7)] px-3 py-1.5 text-xs font-medium text-[color:var(--text-33465f)] transition-colors hover:border-[#DE546A] hover:text-[color:var(--text-b8354b)] disabled:opacity-45 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--ring-1e3a5f)]"
         >
           <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Reset Checklist</span>
@@ -53,14 +53,14 @@ export function SetupChecklist({
       {/* Progress Bar */}
       <div>
         <div className="mb-2 flex items-end justify-between gap-3">
-          <span className="font-mono text-xs font-semibold text-[#1E3A5F] tabular-nums">
+          <span className="font-mono text-xs font-semibold text-[color:var(--text-1e3a5f)] tabular-nums">
             {completedCount} of {totalCount} checks completed
           </span>
-          <span className="font-display text-2xl font-extrabold text-[#2F7D4F] tabular-nums">
+          <span className="font-display text-2xl font-extrabold text-[color:var(--text-2f7d4f)] tabular-nums">
             {progressPercent}%
           </span>
         </div>
-        <div aria-hidden="true" className="h-3 w-full overflow-hidden rounded-full bg-[#EFE9DC]">
+        <div aria-hidden="true" className="h-3 w-full overflow-hidden rounded-full bg-[color:var(--bg-efe9dc)]">
           <div
             className="h-full rounded-full bg-[#2F7D4F] transition-[width] duration-300"
             style={{ width: `${progressPercent}%` }}
@@ -79,16 +79,16 @@ export function SetupChecklist({
                 role="checkbox"
                 aria-checked={isChecked}
                 onClick={() => onToggleItem(index)}
-                className={`flex w-full items-center gap-3.5 rounded-xl border px-4 py-3.5 text-left text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A5F] ${
+                className={`flex w-full items-center gap-3.5 rounded-xl border px-4 py-3.5 text-left text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--ring-1e3a5f)] ${
                   isChecked
-                    ? 'border-[#2F7D4F] bg-[#F0F8F2] text-[#13243C]'
-                    : 'border-[#E5DEC9] bg-[#FFFCF7] text-[#33465F] hover:border-[#DE546A]'
+                    ? 'border-[#2F7D4F] bg-[color:var(--bg-f0f8f2)] text-[color:var(--text-13243c)]'
+                    : 'border-[color:var(--border-e5dec9)] bg-[color:var(--bg-fffcf7)] text-[color:var(--text-33465f)] hover:border-[#DE546A]'
                 }`}
               >
                 {isChecked ? (
-                  <CheckSquare className="h-5 w-5 shrink-0 text-[#2F7D4F]" aria-hidden="true" />
+                  <CheckSquare className="h-5 w-5 shrink-0 text-[color:var(--text-2f7d4f)]" aria-hidden="true" />
                 ) : (
-                  <Square className="h-5 w-5 shrink-0 text-[#7A8799]" aria-hidden="true" />
+                  <Square className="h-5 w-5 shrink-0 text-[color:var(--text-7a8799)]" aria-hidden="true" />
                 )}
                 <span>{label}</span>
               </button>
@@ -99,21 +99,21 @@ export function SetupChecklist({
 
       {/* Completion State Banner */}
       {allCompleted && (
-        <div className="mt-6 rounded-xl border-2 border-[#2F7D4F] bg-[#F0F8F2] p-6">
+        <div className="mt-6 rounded-xl border-2 border-[#2F7D4F] bg-[color:var(--bg-f0f8f2)] p-6">
           <div className="flex items-start gap-3.5">
-            <CheckCircle2 className="mt-0.5 h-8 w-8 shrink-0 text-[#2F7D4F]" aria-hidden="true" />
+            <CheckCircle2 className="mt-0.5 h-8 w-8 shrink-0 text-[color:var(--text-2f7d4f)]" aria-hidden="true" />
             <div className="space-y-2">
-              <h3 className="font-display text-xl font-bold text-[#13243C]">
+              <h3 className="font-display text-xl font-bold text-[color:var(--text-13243c)]">
                 You&apos;re Ready for Winter Camp!
               </h3>
-              <p className="text-sm leading-relaxed text-[#33465F]">
+              <p className="text-sm leading-relaxed text-[color:var(--text-33465f)]">
                 Great work! Your software environment is prepared.
               </p>
-              <p className="text-sm leading-relaxed text-[#33465F]">
+              <p className="text-sm leading-relaxed text-[color:var(--text-33465f)]">
                 Week 1 begins on December 2, 2026. Keep your installation
                 guides bookmarked, as you may need to refer to them during the camp.
               </p>
-              <p className="text-sm font-semibold text-[#B8354B]">See you in Week 1!</p>
+              <p className="text-sm font-semibold text-[color:var(--text-b8354b)]">See you in Week 1!</p>
             </div>
           </div>
         </div>

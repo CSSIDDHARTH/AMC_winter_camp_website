@@ -63,14 +63,14 @@ function WaypointNode({ week, index }: WaypointNodeProps) {
 
         <motion.div
           style={prefersReducedMotion ? undefined : { scale }}
-          className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-[#DE546A] bg-[#FFFCF7] shadow-sm shadow-[#13243C]/10"
+          className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-[#DE546A] bg-[color:var(--bg-fffcf7)] shadow-sm shadow-[#13243C]/10"
         >
-          <span className="font-mono text-xs font-bold text-[#1E3A5F] tabular-nums">
+          <span className="font-mono text-xs font-bold text-[color:var(--text-1e3a5f)] tabular-nums">
             0{week.id}
           </span>
           {!week.released && (
             <span
-              className="absolute -right-1 -bottom-1 flex h-5 w-5 items-center justify-center rounded-full border border-[#E5DEC9] bg-[#F8F5EE] text-[#B8354B]"
+              className="absolute -right-1 -bottom-1 flex h-5 w-5 items-center justify-center rounded-full border border-[color:var(--border-e5dec9)] bg-[color:var(--bg-f8f5ee)] text-[color:var(--text-b8354b)]"
               title="Not Released"
             >
               <Lock className="h-2.5 w-2.5" aria-hidden="true" />
@@ -80,7 +80,7 @@ function WaypointNode({ week, index }: WaypointNodeProps) {
 
         <div className="flex items-center gap-2 md:hidden">
           <MapPin className="h-4 w-4 text-[#DE546A]" aria-hidden="true" />
-          <span className="font-mono text-xs font-semibold text-[#1E3A5F]">
+          <span className="font-mono text-xs font-semibold text-[color:var(--text-1e3a5f)]">
             WAYPOINT 0{week.id} · {week.shortTitle}
           </span>
         </div>
@@ -269,25 +269,25 @@ export function Roadmap() {
   return (
     <section
       id="roadmap"
-      className="relative overflow-hidden scroll-mt-24 border-b border-[#E5DEC9] bg-[#F8F5EE]"
+      className="relative overflow-hidden scroll-mt-24 border-b border-[color:var(--border-e5dec9)] bg-[color:var(--bg-f8f5ee)]"
     >
       <SchematicMapBackdrop />
       <div className="relative z-10 mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
         {/* Section Header + Flight Route Overview Bar */}
         <div className="mb-14 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl space-y-3">
-            <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-wide text-[#B8354B]">
+            <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-wide text-[color:var(--text-b8354b)]">
               <Navigation className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Flight Plan · {campSchedule.campDateRange} · {campSchedule.campDurationLabel}</span>
             </div>
-            <h2 className="font-display text-3xl font-extrabold tracking-[-0.025em] leading-[1.08] text-[#13243C] sm:text-4xl text-balance">
-              Three-Week Curriculum <span className="text-[#B8354B]">Roadmap</span>
+            <h2 className="font-display text-3xl font-extrabold tracking-[-0.025em] leading-[1.08] text-[color:var(--text-13243c)] sm:text-4xl text-balance">
+              Three-Week Curriculum <span className="text-[color:var(--text-b8354b)]">Roadmap</span>
             </h2>
             <div
               aria-hidden="true"
-              className="h-[3px] w-12 rounded-full bg-gradient-to-r from-[#DE546A] to-[#1E3A5F]"
+              className="h-[3px] w-12 rounded-full bg-gradient-to-r from-[#DE546A] to-[color:var(--to-1e3a5f)]"
             />
-            <p className="pt-1 text-sm leading-relaxed text-[#4B5E77] sm:text-base">
+            <p className="pt-1 text-sm leading-relaxed text-[color:var(--text-4b5e77)] sm:text-base">
               Begin with Pre-Camp software installation, then scroll along the flight route through
               CAD, ROS 2 autonomy, and UAV component selection.
             </p>
@@ -296,17 +296,17 @@ export function Roadmap() {
           {/* Interactive Waypoint Jump Strip */}
           <div
             aria-label="Jump to curriculum waypoint"
-            className="flex flex-wrap items-center gap-1.5 rounded-xl border border-[#E5DEC9] bg-[#FFFCF7]/95 p-1.5 shadow-xs"
+            className="flex flex-wrap items-center gap-1.5 rounded-xl border border-[color:var(--border-e5dec9)] bg-[color:var(--bg-fffcf7)]/95 p-1.5 shadow-xs"
           >
             <button
               type="button"
               onClick={() => scrollToWaypoint('waypoint-precamp')}
-              className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium text-[#33465F] transition-colors hover:bg-[#FDF1F3] hover:text-[#B8354B] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A5F]"
+              className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium text-[color:var(--text-33465f)] transition-colors hover:bg-[color:var(--bg-fdf1f3)] hover:text-[color:var(--text-b8354b)] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--ring-1e3a5f)]"
             >
-              <span className="font-mono text-[#1E3A5F] font-semibold">00</span>
+              <span className="font-mono text-[color:var(--text-1e3a5f)] font-semibold">00</span>
               <span>Pre-Camp</span>
             </button>
-            <span aria-hidden="true" className="px-0.5 text-[#C8BFA8]">
+            <span aria-hidden="true" className="px-0.5 text-[color:var(--text-c8bfa8)]">
               →
             </span>
             {WEEK_IDS.map((id, idx) => {
@@ -316,13 +316,13 @@ export function Roadmap() {
                   <button
                     type="button"
                     onClick={() => scrollToWaypoint(`waypoint-week-${id}`)}
-                    className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium text-[#33465F] transition-colors hover:bg-[#FDF1F3] hover:text-[#B8354B] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A5F]"
+                    className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium text-[color:var(--text-33465f)] transition-colors hover:bg-[color:var(--bg-fdf1f3)] hover:text-[color:var(--text-b8354b)] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--ring-1e3a5f)]"
                   >
-                    <span className="font-mono text-[#B8354B] font-semibold">0{id}</span>
+                    <span className="font-mono text-[color:var(--text-b8354b)] font-semibold">0{id}</span>
                     <span>{week.shortTitle}</span>
                   </button>
                   {idx < WEEK_IDS.length - 1 && (
-                    <span aria-hidden="true" className="px-0.5 text-[#C8BFA8]">
+                    <span aria-hidden="true" className="px-0.5 text-[color:var(--text-c8bfa8)]">
                       →
                     </span>
                   )}
@@ -334,27 +334,27 @@ export function Roadmap() {
 
         {/* Distinct Pre-Camp Preparation Milestone (Separate from the 3-Week Camp) */}
         <div id="waypoint-precamp" className="relative z-10 scroll-mt-24 mb-2">
-          <div className="mx-auto max-w-4xl rounded-2xl border-2 border-dashed border-[#1E3A5F]/35 bg-[#FFFCF7]/95 p-5 shadow-xs sm:p-6">
+          <div className="mx-auto max-w-4xl rounded-2xl border-2 border-dashed border-[color:var(--border-1e3a5f)]/35 bg-[color:var(--bg-fffcf7)]/95 p-5 shadow-xs sm:p-6">
             <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-start gap-4">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#E5DEC9] bg-[#F8F5EE] text-[#1E3A5F]">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[color:var(--border-e5dec9)] bg-[color:var(--bg-f8f5ee)] text-[color:var(--text-1e3a5f)]">
                   <Wrench className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <div className="space-y-1.5">
                   <div className="flex flex-wrap items-center gap-2.5">
-                    <span className="font-mono text-xs font-semibold tracking-wider text-[#1E3A5F]">
+                    <span className="font-mono text-xs font-semibold tracking-wider text-[color:var(--text-1e3a5f)]">
                       PRE-FLIGHT PREPARATION
                     </span>
-                    <span aria-hidden="true" className="text-[#C8BFA8]">·</span>
-                    <span className="font-mono text-xs font-medium text-[#B8354B]">
+                    <span aria-hidden="true" className="text-[color:var(--text-c8bfa8)]">·</span>
+                    <span className="font-mono text-xs font-medium text-[color:var(--text-b8354b)]">
                       {campConfig.preCamp.shortDateLabel} ({campConfig.preCamp.dateLabel})
                     </span>
                     <StatusBadge released={campConfig.preCamp.released} />
                   </div>
-                  <h3 className="font-display text-lg font-bold tracking-tight text-[#13243C] sm:text-xl">
+                  <h3 className="font-display text-lg font-bold tracking-tight text-[color:var(--text-13243c)] sm:text-xl">
                     Pre-Camp Setup — Software Installation &amp; Environment Setup
                   </h3>
-                  <p className="text-sm leading-relaxed text-[#4B5E77]">
+                  <p className="text-sm leading-relaxed text-[color:var(--text-4b5e77)]">
                     Complete required software installations and platform setup before Week 1 begins on December 2.
                   </p>
                 </div>
@@ -363,7 +363,7 @@ export function Roadmap() {
               <div className="shrink-0">
                 <Link
                   to="/setup"
-                  className="inline-flex items-center gap-2 rounded-md bg-[#1E3A5F] px-4 py-2.5 text-xs font-semibold text-[#FFFCF7] transition-colors hover:bg-[#B8354B] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A5F] focus-visible:ring-offset-2"
+                  className="inline-flex items-center gap-2 rounded-md bg-[color:var(--bg-1e3a5f)] px-4 py-2.5 text-xs font-semibold text-[#FFFCF7] transition-colors hover:bg-[#B8354B] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--ring-1e3a5f)] focus-visible:ring-offset-2"
                 >
                   <span>Prepare for the Camp</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -374,7 +374,7 @@ export function Roadmap() {
 
           {/* Staging Connector into Week 1 */}
           <div aria-hidden="true" className="flex justify-start pl-6 md:justify-center md:pl-0">
-            <div className="h-8 border-l-2 border-dashed border-[#1E3A5F]/40" />
+            <div className="h-8 border-l-2 border-dashed border-[color:var(--border-1e3a5f)]/40" />
           </div>
         </div>
 
@@ -383,7 +383,7 @@ export function Roadmap() {
           {/* Desktop Winding Route SVG Spine + Leading Aeroplane Icon */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 left-1/2 hidden w-40 -translate-x-1/2 md:block"
+            className="theme-line-art pointer-events-none absolute inset-y-0 left-1/2 hidden w-40 -translate-x-1/2 md:block"
           >
             <svg
               viewBox="0 0 160 900"
@@ -428,14 +428,14 @@ export function Roadmap() {
             aria-hidden="true"
             className="pointer-events-none absolute inset-y-0 left-6 md:hidden"
           >
-            <div className="absolute top-10 bottom-10 w-0.5 -translate-x-1/2 border-l-2 border-dashed border-[#D4CCB8]" />
+            <div className="absolute top-10 bottom-10 w-0.5 -translate-x-1/2 border-l-2 border-dashed border-[color:var(--border-d4ccb8)]" />
             <motion.div
               style={
                 prefersReducedMotion
                   ? undefined
                   : { scaleY: mobileLineScaleY, transformOrigin: 'top' }
               }
-              className="absolute top-10 bottom-10 w-[3px] -translate-x-1/2 rounded-full bg-[#1E3A5F] will-change-transform"
+              className="absolute top-10 bottom-10 w-[3px] -translate-x-1/2 rounded-full bg-[color:var(--bg-1e3a5f)] will-change-transform"
             />
             {!prefersReducedMotion && (
               <motion.div
@@ -460,9 +460,9 @@ export function Roadmap() {
 
           {/* Destination Marker */}
           <div className="relative z-10 mt-14 flex justify-start pl-1 md:justify-center md:pl-0">
-            <div className="inline-flex items-center gap-2.5 rounded-lg border border-[#E5DEC9] bg-[#FFFCF7] px-4 py-2 text-xs font-medium text-[#33465F] shadow-xs">
+            <div className="inline-flex items-center gap-2.5 rounded-lg border border-[color:var(--border-e5dec9)] bg-[color:var(--bg-fffcf7)] px-4 py-2 text-xs font-medium text-[color:var(--text-33465f)] shadow-xs">
               <Flag className="h-3.5 w-3.5 text-[#DE546A]" aria-hidden="true" />
-              <span className="font-mono text-[#1E3A5F] font-semibold">DESTINATION</span>
+              <span className="font-mono text-[color:var(--text-1e3a5f)] font-semibold">DESTINATION</span>
               <span aria-hidden="true" className="text-[#D4CCB8]">·</span>
               <span>{campSchedule.campDateRange} ({campSchedule.campDurationLabel})</span>
             </div>

@@ -1,6 +1,6 @@
 export function MapBackdropSvg() {
   return (
-    <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+    <div className="theme-backdrop pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
       {/* Subtle Aeronautical & Topographic Map Vector Canvas */}
       <svg
         viewBox="0 0 1200 1000"
@@ -79,7 +79,7 @@ export function MapBackdropSvg() {
       </svg>
 
       {/* Soft Dhow Canvas Vignette for Effortless Readability */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#F8F5EE]/70 via-transparent to-[#F8F5EE]/75" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[color:var(--from-f8f5ee)]/70 via-transparent to-[color:var(--to-f8f5ee)]/75" />
     </div>
   );
 }

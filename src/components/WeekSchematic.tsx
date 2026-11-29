@@ -14,7 +14,7 @@ export function WeekSchematic({ weekId }: WeekSchematicProps) {
     return (
       <svg
         viewBox="0 0 320 120"
-        className="h-28 w-full text-[#1E3A5F]"
+        className="h-28 w-full text-[color:var(--text-1e3a5f)]"
         fill="none"
         aria-hidden="true"
       >
@@ -50,7 +50,7 @@ export function WeekSchematic({ weekId }: WeekSchematicProps) {
     return (
       <svg
         viewBox="0 0 320 120"
-        className="h-28 w-full text-[#1E3A5F]"
+        className="h-28 w-full text-[color:var(--text-1e3a5f)]"
         fill="none"
         aria-hidden="true"
       >
@@ -191,7 +191,7 @@ export function WeekSchematic({ weekId }: WeekSchematicProps) {
   return (
     <svg
       viewBox="0 0 320 120"
-      className="h-28 w-full text-[#1E3A5F]"
+      className="h-28 w-full text-[color:var(--text-1e3a5f)]"
       fill="none"
       aria-hidden="true"
     >

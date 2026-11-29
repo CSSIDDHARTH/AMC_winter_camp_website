@@ -30,7 +30,7 @@ export function HeroSection() {
     <section
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative overflow-hidden border-b border-[#E5DEC9] bg-gradient-to-b from-[#BFD8F0] via-[#DFECF7] to-[#FFFCF7]"
+      className="relative overflow-hidden border-b border-[color:var(--border-e5dec9)] bg-gradient-to-b from-[color:var(--from-bfd8f0)] via-[color:var(--via-dfecf7)] to-[color:var(--to-fffcf7)]"
     >
       {/* Expansive Sky & Sunlit Clouds Backdrop Image */}
       {!backdropError && (
@@ -40,7 +40,7 @@ export function HeroSection() {
           aria-hidden="true"
           referrerPolicy="no-referrer"
           onError={() => setBackdropError(true)}
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-right-top opacity-95 saturate-[1.08]"
+          className="pointer-events-none absolute inset-0 h-full w-full theme-sky object-cover object-right-top opacity-95 saturate-[1.08]"
         />
       )}
 
@@ -49,15 +49,14 @@ export function HeroSection() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
-          background:
-            'linear-gradient(102deg, rgba(255,252,247,0.92) 0%, rgba(248,245,238,0.78) 38%, rgba(248,245,238,0.28) 66%, rgba(220,235,248,0.06) 100%)',
+          background: 'var(--hero-scrim)',
         }}
       />
 
       {/* Soft Horizon Cloud Blend into Page Surface */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#FFFCF7] via-[#FFFCF7]/75 to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[color:var(--from-fffcf7)] via-[color:var(--via-fffcf7)]/75 to-transparent"
       />
 
       {/* Volumetric Drifting Clouds & Sunlight Glow */}
@@ -66,7 +65,7 @@ export function HeroSection() {
       {/* Subtle High-Altitude Trajectory Arcs */}
       <svg
         viewBox="0 0 1200 540"
-        className="pointer-events-none absolute inset-0 h-full w-full text-[#1E3A5F]/12"
+        className="pointer-events-none absolute inset-0 h-full w-full text-[color:var(--text-1e3a5f)]/12"
         fill="none"
         preserveAspectRatio="xMidYMid slice"
         aria-hidden="true"
@@ -100,40 +99,40 @@ export function HeroSection() {
           className="max-w-2xl"
         >
           <div className="space-y-6">
-            <div className="flex flex-wrap items-center gap-2 text-xs font-medium tracking-wide text-[#33465F] sm:text-sm">
-              <span className="font-semibold text-[#B8354B]">Aeromodelling Club</span>
+            <div className="flex flex-wrap items-center gap-2 text-xs font-medium tracking-wide text-[color:var(--text-33465f)] sm:text-sm">
+              <span className="font-semibold text-[color:var(--text-b8354b)]">Aeromodelling Club</span>
               <span aria-hidden="true" className="text-[#9DB0C7]">·</span>
               <span>Indian Institute of Technology (BHU), Varanasi</span>
             </div>
 
             <div className="space-y-3.5">
-              <h1 className="font-display text-4xl font-extrabold tracking-[-0.03em] text-[#13243C] sm:text-5xl lg:text-[4rem] lg:leading-[1.02] text-balance">
+              <h1 className="font-display text-4xl font-extrabold tracking-[-0.03em] text-[color:var(--text-13243c)] sm:text-5xl lg:text-[4rem] lg:leading-[1.02] text-balance">
                 AMC{' '}
-                <span className="bg-gradient-to-r from-[#13243C] via-[#1E3A5F] to-[#B8354B] bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-[color:var(--from-13243c)] via-[color:var(--via-1e3a5f)] to-[color:var(--to-b8354b)] bg-clip-text text-transparent">
                   WINTER CAMP
                 </span>{' '}
-                <span className="text-[#B8354B]">2026</span>
+                <span className="text-[color:var(--text-b8354b)]">2026</span>
               </h1>
-              <p className="font-display text-lg font-bold tracking-tight text-[#1E3A5F] sm:text-xl">
+              <p className="font-display text-lg font-bold tracking-tight text-[color:var(--text-1e3a5f)] sm:text-xl">
                 {campSchedule.campTagline}
               </p>
               <div className="space-y-1.5 pt-0.5">
                 <div className="flex items-center gap-3">
                   <span
                     aria-hidden="true"
-                    className="h-[3px] w-12 rounded-full bg-gradient-to-r from-[#DE546A] to-[#1E3A5F]"
+                    className="h-[3px] w-12 rounded-full bg-gradient-to-r from-[#DE546A] to-[color:var(--to-1e3a5f)]"
                   />
-                  <p className="font-mono text-base font-semibold tracking-wide text-[#B8354B] sm:text-lg">
+                  <p className="font-mono text-base font-semibold tracking-wide text-[color:var(--text-b8354b)] sm:text-lg">
                     {campSchedule.campDateRange}
                   </p>
                 </div>
-                <p className="font-mono text-xs font-medium text-[#4B5E77]">
+                <p className="font-mono text-xs font-medium text-[color:var(--text-4b5e77)]">
                   {campSchedule.preCampHeroNote}
                 </p>
               </div>
             </div>
 
-            <p className="max-w-xl text-base leading-relaxed text-[#253852] sm:text-lg">
+            <p className="max-w-xl text-base leading-relaxed text-[color:var(--text-253852)] sm:text-lg">
               An immersive three-week learning experience organized by the Aeromodelling Club, IIT (BHU),
               designed to introduce aspiring engineers to Computer-Aided Design, Robot Operating System (ROS 2),
               and engineering component selection through structured learning and hands-on challenges.
@@ -143,7 +142,7 @@ export function HeroSection() {
               <button
                 type="button"
                 onClick={handleScrollToRoadmap}
-                className="group inline-flex items-center gap-2.5 rounded-md bg-[#1E3A5F] px-6 py-3.5 text-sm font-semibold text-[#FFFCF7] shadow-[0_8px_20px_-6px_rgba(30,58,95,0.45)] transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#B8354B] hover:shadow-[0_10px_24px_-6px_rgba(184,53,75,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A5F] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F8F5EE]"
+                className="group inline-flex items-center gap-2.5 rounded-md bg-[color:var(--bg-1e3a5f)] px-6 py-3.5 text-sm font-semibold text-[#FFFCF7] shadow-[0_8px_20px_-6px_rgba(30,58,95,0.45)] transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#B8354B] hover:shadow-[0_10px_24px_-6px_rgba(184,53,75,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--ring-1e3a5f)] focus-visible:ring-offset-2 focus-visible:ring-offset-[color:var(--ring-offset-f8f5ee)]"
               >
                 <span>Explore the Roadmap</span>
                 <ArrowDownRight
@@ -154,8 +153,8 @@ export function HeroSection() {
             </div>
           </div>
 
-          <div className="mt-12 border-t border-[#1E3A5F]/15 pt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-mono text-[#33465F]">
-            <span className="inline-flex items-center gap-1.5 font-medium text-[#B8354B]">
+          <div className="mt-12 border-t border-[color:var(--border-1e3a5f)]/15 pt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-mono text-[color:var(--text-33465f)]">
+            <span className="inline-flex items-center gap-1.5 font-medium text-[color:var(--text-b8354b)]">
               <Snowflake className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Winter Edition</span>
             </span>

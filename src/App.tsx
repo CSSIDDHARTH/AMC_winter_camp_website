@@ -39,7 +39,7 @@ function AppShell() {
   const closeMenu = useCallback(() => setMenuOpen(false), []);
 
   return (
-    <div className="flex min-h-screen bg-[#F8F5EE] text-[#13243C]">
+    <div className="flex min-h-screen bg-[color:var(--bg-f8f5ee)] text-[color:var(--text-13243c)]">
       <Sidebar mobileOpen={menuOpen} onCloseMobile={closeMenu} />
 
       {/* Bottom padding keeps content clear of the mobile bottom bar. */}

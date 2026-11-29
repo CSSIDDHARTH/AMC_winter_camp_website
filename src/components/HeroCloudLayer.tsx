@@ -64,7 +64,7 @@ export function HeroCloudLayer() {
 
   if (prefersReducedMotion) {
     return (
-      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+      <div className="theme-clouds pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         <VolumetricCloud
           id="static-top"
           className="absolute right-[4%] top-[6%] w-[420px] opacity-80"
@@ -78,7 +78,7 @@ export function HeroCloudLayer() {
   }
 
   return (
-    <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+    <div className="theme-clouds pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
       {/* Subtle Sunlit Atmospheric Glow in Upper-Right Sky */}
       <div
         className="absolute -top-24 right-[6%] h-[420px] w-[420px] rounded-full opacity-55"

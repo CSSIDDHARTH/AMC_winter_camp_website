@@ -17,6 +17,17 @@
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#F8F5EE" />
+    <script>
+      // Apply the theme before first paint: saved choice, else the device setting.
+      try {
+        var saved = localStorage.getItem('amc-theme');
+        var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        if (dark) {
+          document.documentElement.classList.add('dark');
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0B1220');
+        }
+      } catch (e) {}
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -24,7 +35,7 @@
       rel="stylesheet"
     />
   </head>
-  <body class="bg-[#F8F5EE] text-[#13243C] antialiased selection:bg-[#DE546A]/20 selection:text-[#13243C]">
+  <body class="bg-[color:var(--bg-f8f5ee)] text-[color:var(--text-13243c)] antialiased selection:bg-[#DE546A]/20 selection:text-[color:var(--text-13243c)]">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

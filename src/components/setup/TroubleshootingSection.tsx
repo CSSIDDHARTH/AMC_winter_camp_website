@@ -55,7 +55,7 @@ export function TroubleshootingSection() {
       eyebrow="TROUBLESHOOTING & SUPPORT"
       title={
         <>
-          Facing Installation <span className="text-[#B8354B]">Problems?</span>
+          Facing Installation <span className="text-[color:var(--text-b8354b)]">Problems?</span>
         </>
       }
       intro={
@@ -74,15 +74,15 @@ export function TroubleshootingSection() {
         {TROUBLESHOOTING_STEPS.map(({ number, title, description, icon: Icon }) => (
           <div
             key={number}
-            className="space-y-3 rounded-xl border border-[#E5DEC9] bg-[#F8F5EE] p-5 sm:last:col-span-2"
+            className="space-y-3 rounded-xl border border-[color:var(--border-e5dec9)] bg-[color:var(--bg-f8f5ee)] p-5 sm:last:col-span-2"
           >
-            <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#1E3A5F] text-[#FFFCF7]">
+            <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[color:var(--bg-1e3a5f)] text-[#FFFCF7]">
               <Icon className="h-5 w-5" aria-hidden="true" />
             </span>
-            <h3 className="font-display text-base font-bold text-[#13243C]">
+            <h3 className="font-display text-base font-bold text-[color:var(--text-13243c)]">
               {number}. {title}
             </h3>
-            <p className="text-sm leading-relaxed text-[#4B5E77]">{description}</p>
+            <p className="text-sm leading-relaxed text-[color:var(--text-4b5e77)]">{description}</p>
           </div>
         ))}
       </div>

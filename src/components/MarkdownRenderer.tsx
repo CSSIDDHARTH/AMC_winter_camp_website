@@ -22,8 +22,8 @@ function CodeBlock({ code, language }: CodeBlockProps) {
   const isTerminal = language === 'bash' || language === 'sh' || language === 'shell' || language === 'zsh';
 
   return (
-    <div className="my-5 overflow-hidden rounded-lg border border-[#E5DEC9] bg-[#13243C]">
-      <div className="flex items-center justify-between border-b border-[#1E3A5F] bg-[#0D1A2D] px-4 py-2">
+    <div className="my-5 overflow-hidden rounded-lg border border-[color:var(--border-e5dec9)] bg-[color:var(--bg-13243c)]">
+      <div className="flex items-center justify-between border-b border-[color:var(--border-1e3a5f)] bg-[#0D1A2D] px-4 py-2">
         <div className="flex items-center gap-2 font-mono text-xs text-[#E5DEC9]">
           {isTerminal && <Terminal className="h-3.5 w-3.5 text-[#DE546A]" aria-hidden="true" />}
           <span>{language || 'code'}</span>
@@ -31,7 +31,7 @@ function CodeBlock({ code, language }: CodeBlockProps) {
         <button
           type="button"
           onClick={handleCopy}
-          className="inline-flex items-center gap-1.5 rounded border border-[#2C4B75] bg-[#13243C] px-2.5 py-1 text-xs font-medium text-[#F8F5EE] transition-colors hover:border-[#DE546A] hover:text-[#FDF1F3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DE546A]"
+          className="inline-flex items-center gap-1.5 rounded border border-[#2C4B75] bg-[color:var(--bg-13243c)] px-2.5 py-1 text-xs font-medium text-[#F8F5EE] transition-colors hover:border-[#DE546A] hover:text-[#FDF1F3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DE546A]"
           aria-label="Copy code snippet"
         >
           {copied ? (
@@ -61,7 +61,7 @@ function renderInlineFormatting(text: string): React.ReactNode[] {
       return (
         <code
           key={idx}
-          className="rounded border border-[#E5DEC9] bg-[#F8F5EE] px-1.5 py-0.5 font-mono text-[0.85em] text-[#1E3A5F]"
+          className="rounded border border-[color:var(--border-e5dec9)] bg-[color:var(--bg-f8f5ee)] px-1.5 py-0.5 font-mono text-[0.85em] text-[color:var(--text-1e3a5f)]"
         >
           {part.slice(1, -1)}
         </code>
@@ -69,7 +69,7 @@ function renderInlineFormatting(text: string): React.ReactNode[] {
     }
     if (part.startsWith('**') && part.endsWith('**')) {
       return (
-        <strong key={idx} className="font-semibold text-[#13243C]">
+        <strong key={idx} className="font-semibold text-[color:var(--text-13243c)]">
           {part.slice(2, -2)}
         </strong>
       );
@@ -83,7 +83,7 @@ function renderInlineFormatting(text: string): React.ReactNode[] {
           href={href}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-[#B8354B] underline decoration-[#DE546A]/50 underline-offset-4 transition-colors hover:text-[#1E3A5F]"
+          className="text-[color:var(--text-b8354b)] underline decoration-[#DE546A]/50 underline-offset-4 transition-colors hover:text-[color:var(--text-1e3a5f)]"
         >
           {label}
         </a>
@@ -143,20 +143,20 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
           key={`callout-${i}`}
           className={`my-5 rounded-lg border p-4 ${
             isWarning
-              ? 'border-[#F3C5CE] bg-[#FDF1F3] text-[#5B1825]'
-              : 'border-[#1E3A5F]/20 bg-[#F8F5EE] text-[#13243C]'
+              ? 'border-[color:var(--border-f3c5ce)] bg-[color:var(--bg-fdf1f3)] text-[color:var(--text-5b1825)]'
+              : 'border-[color:var(--border-1e3a5f)]/20 bg-[color:var(--bg-f8f5ee)] text-[color:var(--text-13243c)]'
           }`}
         >
           <div className="mb-1.5 flex items-center gap-2 text-xs font-semibold tracking-wide uppercase">
             {isWarning ? (
               <>
-                <AlertTriangle className="h-4 w-4 text-[#B8354B]" aria-hidden="true" />
-                <span className="text-[#B8354B]">Important Warning</span>
+                <AlertTriangle className="h-4 w-4 text-[color:var(--text-b8354b)]" aria-hidden="true" />
+                <span className="text-[color:var(--text-b8354b)]">Important Warning</span>
               </>
             ) : (
               <>
-                <Info className="h-4 w-4 text-[#1E3A5F]" aria-hidden="true" />
-                <span className="text-[#1E3A5F]">Technical Note</span>
+                <Info className="h-4 w-4 text-[color:var(--text-1e3a5f)]" aria-hidden="true" />
+                <span className="text-[color:var(--text-1e3a5f)]">Technical Note</span>
               </>
             )}
           </div>
@@ -174,7 +174,7 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
     if (imgMatch) {
       const [, alt, src] = imgMatch;
       blocks.push(
-        <figure key={`img-${i}`} className="my-6 overflow-hidden rounded-lg border border-[#E5DEC9] bg-[#F8F5EE]">
+        <figure key={`img-${i}`} className="my-6 overflow-hidden rounded-lg border border-[color:var(--border-e5dec9)] bg-[color:var(--bg-f8f5ee)]">
           <img
             src={src}
             alt={alt}
@@ -182,7 +182,7 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
             className="max-h-[460px] w-full object-contain"
           />
           {alt && (
-            <figcaption className="border-t border-[#E5DEC9] px-4 py-2.5 text-xs text-[#4B5E77]">
+            <figcaption className="border-t border-[color:var(--border-e5dec9)] px-4 py-2.5 text-xs text-[color:var(--text-4b5e77)]">
               {alt}
             </figcaption>
           )}
@@ -209,22 +209,22 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
       }
 
       blocks.push(
-        <div key={`table-${i}`} className="my-6 overflow-x-auto rounded-lg border border-[#E5DEC9]">
+        <div key={`table-${i}`} className="my-6 overflow-x-auto rounded-lg border border-[color:var(--border-e5dec9)]">
           <table className="w-full border-collapse text-left text-sm">
             <thead>
-              <tr className="border-b border-[#E5DEC9] bg-[#F8F5EE]">
+              <tr className="border-b border-[color:var(--border-e5dec9)] bg-[color:var(--bg-f8f5ee)]">
                 {headers.map((h, hIdx) => (
-                  <th key={hIdx} className="px-4 py-3 font-semibold text-[#13243C]">
+                  <th key={hIdx} className="px-4 py-3 font-semibold text-[color:var(--text-13243c)]">
                     {renderInlineFormatting(h)}
                   </th>
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#EFE9DC] bg-[#FFFCF7]">
+            <tbody className="divide-y divide-[color:var(--divide-efe9dc)] bg-[color:var(--bg-fffcf7)]">
               {rows.map((row, rIdx) => (
                 <tr key={rIdx}>
                   {row.map((cell, cIdx) => (
-                    <td key={cIdx} className="px-4 py-3 text-[#33465F] tabular-nums">
+                    <td key={cIdx} className="px-4 py-3 text-[color:var(--text-33465f)] tabular-nums">
                       {renderInlineFormatting(cell)}
                     </td>
                   ))}
@@ -239,7 +239,7 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
 
     if (line.startsWith('### ')) {
       blocks.push(
-        <h3 key={`h3-${i}`} className="mt-6 mb-2.5 text-lg font-semibold text-[#13243C]">
+        <h3 key={`h3-${i}`} className="mt-6 mb-2.5 text-lg font-semibold text-[color:var(--text-13243c)]">
           {renderInlineFormatting(line.slice(4))}
         </h3>
       );
@@ -248,7 +248,7 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
     }
     if (line.startsWith('## ')) {
       blocks.push(
-        <h2 key={`h2-${i}`} className="mt-8 mb-3 text-xl font-semibold text-[#13243C]">
+        <h2 key={`h2-${i}`} className="mt-8 mb-3 text-xl font-semibold text-[color:var(--text-13243c)]">
           {renderInlineFormatting(line.slice(3))}
         </h2>
       );
@@ -257,7 +257,7 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
     }
     if (line.startsWith('# ')) {
       blocks.push(
-        <h1 key={`h1-${i}`} className="mt-8 mb-4 text-2xl font-bold text-[#13243C]">
+        <h1 key={`h1-${i}`} className="mt-8 mb-4 text-2xl font-bold text-[color:var(--text-13243c)]">
           {renderInlineFormatting(line.slice(2))}
         </h1>
       );
@@ -272,7 +272,7 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
         i++;
       }
       blocks.push(
-        <ol key={`ol-${i}`} className="my-4 list-decimal space-y-2 pl-6 text-[#33465F] leading-relaxed">
+        <ol key={`ol-${i}`} className="my-4 list-decimal space-y-2 pl-6 text-[color:var(--text-33465f)] leading-relaxed">
           {items.map((item, idx) => (
             <li key={idx}>{renderInlineFormatting(item)}</li>
           ))}
@@ -288,7 +288,7 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
         i++;
       }
       blocks.push(
-        <ul key={`ul-${i}`} className="my-4 list-disc space-y-2 pl-6 text-[#33465F] leading-relaxed">
+        <ul key={`ul-${i}`} className="my-4 list-disc space-y-2 pl-6 text-[color:var(--text-33465f)] leading-relaxed">
           {items.map((item, idx) => (
             <li key={idx}>{renderInlineFormatting(item)}</li>
           ))}
@@ -303,7 +303,7 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
     }
 
     blocks.push(
-      <p key={`p-${i}`} className="my-3 text-[#33465F] leading-relaxed">
+      <p key={`p-${i}`} className="my-3 text-[color:var(--text-33465f)] leading-relaxed">
         {renderInlineFormatting(line)}
       </p>
     );

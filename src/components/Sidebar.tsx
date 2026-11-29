@@ -83,7 +83,7 @@ export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
   };
 
   const renderContent = (isRail: boolean, onToggle: () => void, isDrawer = false) => (
-    <div className="flex h-full flex-col bg-[#13243C] text-[#F8F5EE] border-r border-[#243B5C]">
+    <div className="flex h-full flex-col bg-[color:var(--bg-13243c)] text-[#F8F5EE] border-r border-[#243B5C]">
       {/* Sidebar Header */}
       <div
         className={`flex h-16 items-center border-b border-[#243B5C] ${
@@ -343,7 +343,7 @@ export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
 
       <nav
         aria-label="Bottom navigation"
-        className="fixed inset-x-0 bottom-0 z-40 border-t border-[#243B5C] bg-[#13243C] pb-[env(safe-area-inset-bottom)] lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-[#243B5C] bg-[color:var(--bg-13243c)] pb-[env(safe-area-inset-bottom)] lg:hidden"
       >
         <ul className="mx-auto grid h-16 max-w-xl grid-cols-6">
           {BOTTOM_BAR_ITEMS.map(({ to, label, icon: Icon }) => (

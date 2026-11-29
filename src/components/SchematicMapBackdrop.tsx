@@ -2,7 +2,7 @@ export function SchematicMapBackdrop() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 overflow-hidden bg-[#F8F5EE]"
+      className="theme-backdrop pointer-events-none absolute inset-0 overflow-hidden bg-[color:var(--bg-f8f5ee)]"
     >
       <svg
         viewBox="0 0 1440 1200"
@@ -174,8 +174,8 @@ export function SchematicMapBackdrop() {
       </svg>
 
       {/* Soft top/bottom atmospheric vignette to keep cards & typography crisp */}
-      <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#F8F5EE] to-transparent" />
-      <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#F8F5EE] to-transparent" />
+      <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[color:var(--from-f8f5ee)] to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[color:var(--from-f8f5ee)] to-transparent" />
     </div>
   );
 }
