@@ -11,6 +11,7 @@ import {
   Network,
   Trophy,
   Wrench,
+  X,
 } from 'lucide-react';
 import { campConfig, campSchedule, WEEK_IDS, WeekId } from '../config/campConfig';
 
@@ -26,10 +27,26 @@ const WEEK_ICONS: Record<WeekId, typeof Layers> = {
   3: Cpu,
 };
 
-export function Sidebar() {
+interface SidebarProps {
+  mobileOpen: boolean;
+  onCloseMobile: () => void;
+}
+
+/** Short labels for the mobile bottom bar. */
+const BOTTOM_BAR_ITEMS = [
+  { to: '/', label: 'Home', icon: Home },
+  { to: '/setup', label: 'Setup', icon: Wrench },
+  ...WEEK_IDS.map((weekId) => ({
+    to: `/week/${weekId}`,
+    label: `Week ${weekId}`,
+    icon: WEEK_ICONS[weekId],
+  })),
+  { to: '/leaderboard', label: 'Ranks', icon: Trophy },
+];
+
+export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
   const location = useLocation();
   const [desktopCollapsed, setDesktopCollapsed] = useState(false);
-  const [mobileExpanded, setMobileExpanded] = useState(false);
   const [expandedWeeks, setExpandedWeeks] = useState<Record<WeekId, boolean>>({
     1: true,
     2: false,
@@ -37,24 +54,24 @@ export function Sidebar() {
   });
 
   useEffect(() => {
-    setMobileExpanded(false);
+    onCloseMobile();
     const match = location.pathname.match(/^\/week\/([123])/);
     if (match) {
       const id = Number(match[1]) as WeekId;
       setExpandedWeeks((prev) => ({ ...prev, [id]: true }));
     }
-  }, [location.pathname]);
+  }, [location.pathname, onCloseMobile]);
 
   useEffect(() => {
-    if (!mobileExpanded) return;
+    if (!mobileOpen) return;
     function handleKeyDown(e: KeyboardEvent) {
       if (e.key === 'Escape') {
-        setMobileExpanded(false);
+        onCloseMobile();
       }
     }
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [mobileExpanded]);
+  }, [mobileOpen, onCloseMobile]);
 
   const toggleWeekGroup = (weekId: WeekId, isRail: boolean, onExpandSidebar: () => void) => {
     if (isRail) {
@@ -65,7 +82,7 @@ export function Sidebar() {
     setExpandedWeeks((prev) => ({ ...prev, [weekId]: !prev[weekId] }));
   };
 
-  const renderContent = (isRail: boolean, onToggle: () => void) => (
+  const renderContent = (isRail: boolean, onToggle: () => void, isDrawer = false) => (
     <div className="flex h-full flex-col bg-[#13243C] text-[#F8F5EE] border-r border-[#243B5C]">
       {/* Sidebar Header */}
       <div
@@ -91,13 +108,18 @@ export function Sidebar() {
           type="button"
           onClick={onToggle}
           aria-expanded={!isRail}
-          aria-label={isRail ? 'Expand sidebar menu' : 'Collapse sidebar menu'}
-          title={isRail ? 'Expand sidebar' : 'Collapse sidebar'}
+          aria-label={
+            isDrawer ? 'Close menu' : isRail ? 'Expand sidebar menu' : 'Collapse sidebar menu'
+          }
+          title={isDrawer ? 'Close menu' : isRail ? 'Expand sidebar' : 'Collapse sidebar'}
+          autoFocus={isDrawer}
           className={`inline-flex items-center justify-center rounded-md lg:rounded-lg border border-[#2B466B] bg-[#1B314F] text-[#F8F5EE] transition-colors hover:border-[#DE546A] hover:bg-[#233E63] hover:text-[#F48B9B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DE546A] ${
             isRail ? 'h-6 w-6 lg:h-9 lg:w-9' : 'h-9 w-9'
           }`}
         >
-          {isRail ? (
+          {isDrawer ? (
+            <X className="h-4 w-4" aria-hidden="true" />
+          ) : isRail ? (
             <ChevronRight className="h-3.5 w-3.5 lg:h-4 lg:w-4" aria-hidden="true" />
           ) : (
             <ChevronLeft className="h-4 w-4" aria-hidden="true" />
@@ -191,10 +213,7 @@ export function Sidebar() {
               <button
                 type="button"
                 onClick={() =>
-                  toggleWeekGroup(weekId, isRail, () => {
-                    setDesktopCollapsed(false);
-                    setMobileExpanded(true);
-                  })
+                  toggleWeekGroup(weekId, isRail, () => setDesktopCollapsed(false))
                 }
                 aria-expanded={!isRail && isExpanded}
                 title={isRail ? `Week ${weekId} — ${week.shortTitle}` : undefined}
@@ -322,25 +341,50 @@ export function Sidebar() {
         {renderContent(desktopCollapsed, () => setDesktopCollapsed((prev) => !prev))}
       </aside>
 
-      <aside
-        aria-label="Permanent mobile sidebar rail"
-        className="lg:hidden shrink-0 sticky top-0 h-screen w-8 z-30"
+      <nav
+        aria-label="Bottom navigation"
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-[#243B5C] bg-[#13243C] pb-[env(safe-area-inset-bottom)] lg:hidden"
       >
-        {renderContent(true, () => setMobileExpanded(true))}
-      </aside>
+        <ul className="mx-auto grid h-16 max-w-xl grid-cols-6">
+          {BOTTOM_BAR_ITEMS.map(({ to, label, icon: Icon }) => (
+            <li key={to}>
+              <NavLink
+                to={to}
+                end={to === '/'}
+                className={({ isActive }) =>
+                  `flex h-full flex-col items-center justify-center gap-1 text-[11px] font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#DE546A] ${
+                    isActive
+                      ? 'bg-[#DE546A]/18 text-[#F48B9B]'
+                      : 'text-[#C6C0B4] hover:text-[#FFFCF7]'
+                  }`
+                }
+              >
+                <Icon className="h-5 w-5" aria-hidden="true" />
+                <span>{label}</span>
+              </NavLink>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
-      {mobileExpanded && (
-        <div className="fixed inset-0 z-50 flex lg:hidden">
+      {mobileOpen && (
+        <div className="fixed inset-0 z-50 flex justify-end lg:hidden">
           <div
             className="fixed inset-0 bg-[#0A1424]/55 backdrop-blur-xs"
-            onClick={() => setMobileExpanded(false)}
+            onClick={onCloseMobile}
             aria-hidden="true"
           />
           <aside
-            aria-label="Expanded mobile sidebar navigation"
-            className="relative z-10 h-full w-60 max-w-[75vw] shadow-xl"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Menu"
+            className="relative z-10 h-full w-72 max-w-[85vw] shadow-xl"
+            // Also closes when the link for the current page is chosen.
+            onClick={(e) => {
+              if ((e.target as HTMLElement).closest('a')) onCloseMobile();
+            }}
           >
-            {renderContent(false, () => setMobileExpanded(false))}
+            {renderContent(false, onCloseMobile, true)}
           </aside>
         </div>
       )}

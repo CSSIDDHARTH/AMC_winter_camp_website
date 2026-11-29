@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Check, CheckSquare, Copy, Square } from 'lucide-react';
+import { Check, CheckSquare, Copy, ShieldCheck, Square } from 'lucide-react';
 
 interface VerificationCheckpointProps {
   title: string;
@@ -36,9 +36,10 @@ export function VerificationCheckpoint({
   };
 
   return (
-    <div className="rounded-xl border border-[#E5DEC9] bg-[#F8F5EE] p-5 sm:p-6">
+    <div className="rounded-xl border border-[#A9CDB5] bg-[#F0F8F2] p-5 sm:p-6">
       <div className="space-y-3">
-        <p className="font-mono text-xs font-semibold tracking-wider text-[#1E3A5F] uppercase">
+        <p className="flex items-center gap-2 font-mono text-xs font-semibold tracking-wider text-[#1F5133] uppercase">
+          <ShieldCheck className="h-4 w-4" aria-hidden="true" />
           Verification Check
         </p>
         <h3 className="font-display text-base font-bold text-[#13243C] sm:text-lg">
@@ -86,7 +87,7 @@ export function VerificationCheckpoint({
           </div>
         )}
 
-        <div className="pt-2 border-t border-[#E5DEC9]">
+        <div className="pt-3 border-t border-[#CFE3D5]">
           <button
             type="button"
             role="checkbox"
@@ -94,12 +95,12 @@ export function VerificationCheckpoint({
             onClick={onToggle}
             className={`flex w-full items-center gap-3 rounded-lg border px-4 py-3 text-left text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A5F] ${
               checked
-                ? 'border-[#1E3A5F] bg-[#FFFCF7] text-[#13243C]'
-                : 'border-[#E5DEC9] bg-[#FFFCF7] text-[#33465F] hover:border-[#DE546A]'
+                ? 'border-[#2F7D4F] bg-[#FFFCF7] text-[#13243C] ring-1 ring-[#2F7D4F]'
+                : 'border-[#CFE3D5] bg-[#FFFCF7] text-[#33465F] hover:border-[#2F7D4F]'
             }`}
           >
             {checked ? (
-              <CheckSquare className="h-5 w-5 shrink-0 text-[#B8354B]" aria-hidden="true" />
+              <CheckSquare className="h-5 w-5 shrink-0 text-[#2F7D4F]" aria-hidden="true" />
             ) : (
               <Square className="h-5 w-5 shrink-0 text-[#7A8799]" aria-hidden="true" />
             )}

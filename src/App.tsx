@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { MotionConfig } from 'motion/react';
 import { Navbar } from './components/Navbar';
@@ -34,13 +34,17 @@ function ScrollHandler() {
 function AppShell() {
   const { pathname } = useLocation();
   const isHome = pathname === '/';
+  const [menuOpen, setMenuOpen] = useState(false);
+  const openMenu = useCallback(() => setMenuOpen(true), []);
+  const closeMenu = useCallback(() => setMenuOpen(false), []);
 
   return (
     <div className="flex min-h-screen bg-[#F8F5EE] text-[#13243C]">
-      <Sidebar />
+      <Sidebar mobileOpen={menuOpen} onCloseMobile={closeMenu} />
 
-      <div className="flex min-w-0 flex-1 flex-col">
-        <Navbar />
+      {/* Bottom padding keeps content clear of the mobile bottom bar. */}
+      <div className="flex min-w-0 flex-1 flex-col pb-[calc(4rem+env(safe-area-inset-bottom))] lg:pb-0">
+        <Navbar menuOpen={menuOpen} onOpenMenu={openMenu} />
 
         <main className={isHome ? '-mt-13 flex-1' : 'flex-1'}>
           <Routes>
@@ -49,6 +53,7 @@ function AppShell() {
             <Route path="/week/:weekId" element={<WeekPage section="instructions" />} />
             <Route path="/week/:weekId/instructions" element={<WeekPage section="instructions" />} />
             <Route path="/week/:weekId/tasks" element={<WeekPage section="tasks" />} />
+            <Route path="/week/:weekId/tasks/:taskSlug" element={<WeekPage section="tasks" />} />
             <Route path="/week/:weekId/submission" element={<WeekPage section="submission" />} />
             <Route path="/leaderboard" element={<LeaderboardPage />} />
             <Route path="*" element={<NotFoundPage />} />

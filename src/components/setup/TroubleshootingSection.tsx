@@ -1,34 +1,46 @@
-import { HelpCircle } from 'lucide-react';
-import { OFFICIAL_HELP_CHANNEL } from '../../config/setupGuides';
+import {
+  BookOpen,
+  ClipboardList,
+  LifeBuoy,
+  MessageCircle,
+  MonitorCog,
+  SearchCheck,
+} from 'lucide-react';
+import { SectionCard } from './SectionCard';
 
 const TROUBLESHOOTING_STEPS = [
   {
     number: '1',
     title: 'Read the Error Carefully',
+    icon: SearchCheck,
     description:
       'Check the exact error message. Avoid repeating installation commands without understanding why the previous attempt failed.',
   },
   {
     number: '2',
     title: 'Review the GitHub Guide',
+    icon: BookOpen,
     description:
       'Return to the relevant installation guide and check whether you missed a prerequisite, configuration step, or verification command.',
   },
   {
     number: '3',
     title: 'Check Your Operating System',
+    icon: MonitorCog,
     description:
       'Make sure the instructions match your operating system, processor architecture, and software version.',
   },
   {
     number: '4',
     title: 'Document the Problem',
+    icon: ClipboardList,
     description:
       'If the issue persists, record the command you ran, the error message, your operating system, and what you have already tried.',
   },
   {
     number: '5',
     title: 'Ask for Assistance',
+    icon: MessageCircle,
     description:
       'Share the relevant details with the Winter Camp coordinators through the official communication channel.',
   },
@@ -36,63 +48,44 @@ const TROUBLESHOOTING_STEPS = [
 
 export function TroubleshootingSection() {
   return (
-    <section
+    <SectionCard
       id="troubleshooting"
-      className="scroll-mt-24 rounded-2xl border border-[#E5DEC9] bg-[#FFFCF7] p-6 shadow-xs sm:p-8"
-    >
-      <div className="space-y-2 border-b border-[#EFE9DC] pb-5">
-        <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-wider text-[#B8354B]">
-          <HelpCircle className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>TROUBLESHOOTING &amp; SUPPORT</span>
-        </div>
-        <h2 className="font-display text-2xl font-extrabold tracking-[-0.02em] text-[#13243C] sm:text-3xl">
+      accent="coral"
+      icon={LifeBuoy}
+      eyebrow="TROUBLESHOOTING & SUPPORT"
+      title={
+        <>
           Facing Installation <span className="text-[#B8354B]">Problems?</span>
-        </h2>
-        <p className="text-sm leading-relaxed text-[#4B5E77] sm:text-base">
-          Software installation can sometimes be challenging, especially if this is your first time
-          working with engineering tools or Linux.
-        </p>
-        <p className="text-sm leading-relaxed text-[#4B5E77]">
-          If you encounter a problem, don&apos;t worry. Follow these steps before trying again.
-        </p>
-      </div>
-
-      <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {TROUBLESHOOTING_STEPS.map((step) => (
+        </>
+      }
+      intro={
+        <>
+          <p>
+            Software installation can sometimes be challenging, especially if this is your first
+            time working with engineering tools or Linux.
+          </p>
+          <p>
+            If you encounter a problem, don&apos;t worry. Follow these steps before trying again.
+          </p>
+        </>
+      }
+    >
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {TROUBLESHOOTING_STEPS.map(({ number, title, description, icon: Icon }) => (
           <div
-            key={step.number}
-            className="rounded-xl border border-[#E5DEC9] bg-[#F8F5EE] p-5 space-y-2"
+            key={number}
+            className="space-y-3 rounded-xl border border-[#E5DEC9] bg-[#F8F5EE] p-5 sm:last:col-span-2"
           >
-            <p className="font-mono text-xs font-semibold text-[#B8354B] tabular-nums">
-              0{step.number}.
-            </p>
+            <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#1E3A5F] text-[#FFFCF7]">
+              <Icon className="h-5 w-5" aria-hidden="true" />
+            </span>
             <h3 className="font-display text-base font-bold text-[#13243C]">
-              {step.number}. {step.title}
+              {number}. {title}
             </h3>
-            <p className="text-sm leading-relaxed text-[#4B5E77]">{step.description}</p>
+            <p className="text-sm leading-relaxed text-[#4B5E77]">{description}</p>
           </div>
         ))}
-
-        {/* Configurable Placeholder for Official Help Channel */}
-        <div className="rounded-xl border border-dashed border-[#1E3A5F]/35 bg-[#FFFCF7] p-5 flex flex-col justify-between space-y-3">
-          <div className="space-y-1.5">
-            <p className="font-mono text-xs font-semibold text-[#1E3A5F]">OFFICIAL HELP CHANNEL</p>
-            <p className="text-sm leading-relaxed text-[#4B5E77]">
-              {OFFICIAL_HELP_CHANNEL.label}
-            </p>
-          </div>
-          {OFFICIAL_HELP_CHANNEL.url && (
-            <a
-              href={OFFICIAL_HELP_CHANNEL.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center text-xs font-semibold text-[#B8354B] underline underline-offset-4 hover:text-[#1E3A5F]"
-            >
-              Open Official Help Channel
-            </a>
-          )}
-        </div>
       </div>
-    </section>
+    </SectionCard>
   );
 }

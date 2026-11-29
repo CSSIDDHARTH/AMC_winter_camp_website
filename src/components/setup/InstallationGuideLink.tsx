@@ -1,4 +1,4 @@
-import { ExternalLink } from 'lucide-react';
+import { ExternalLink, FileText } from 'lucide-react';
 
 interface InstallationGuideLinkProps {
   label: string;
@@ -21,8 +21,9 @@ export function InstallationGuideLink({
       href={url}
       target="_blank"
       rel="noopener noreferrer"
-      className={`inline-flex items-center justify-center gap-2 rounded-md px-5 py-3 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A5F] focus-visible:ring-offset-2 ${styles}`}
+      className={`flex w-full items-center justify-between gap-3 rounded-xl px-5 py-4 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A5F] focus-visible:ring-offset-2 sm:inline-flex sm:w-auto sm:justify-start ${styles}`}
     >
+      <FileText className="h-5 w-5 shrink-0" aria-hidden="true" />
       <span>{label}</span>
       <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
     </a>

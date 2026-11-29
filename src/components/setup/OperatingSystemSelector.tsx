@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { AlertTriangle, Apple, Laptop } from 'lucide-react';
+import { AlertTriangle, Apple, Laptop, ShieldAlert } from 'lucide-react';
 import { INSTALLATION_GUIDES } from '../../config/setupGuides';
 import { InstallationGuideLink } from './InstallationGuideLink';
 
@@ -62,24 +62,24 @@ export function OperatingSystemSelector() {
           {/* Windows Laptop / PC Card */}
           <div
             onClick={() => setSelectedOs('windows')}
-            className={`flex flex-col justify-between rounded-xl border p-5 transition-colors cursor-pointer ${
+            className={`flex flex-col justify-between rounded-xl border-2 p-5 transition-all cursor-pointer ${
               selectedOs === 'windows'
-                ? 'border-[#DE546A] bg-[#FDF1F3]/45'
+                ? 'border-[#DE546A] bg-[#FDF1F3]/60 shadow-md shadow-[#DE546A]/10'
                 : 'border-[#E5DEC9] bg-[#F8F5EE]/70 opacity-85 hover:opacity-100'
             }`}
           >
             <div className="space-y-3">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#E5DEC9] bg-[#FFFCF7] text-[#1E3A5F]">
-                    <Laptop className="h-4 w-4" aria-hidden="true" />
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#13243C] text-[#F48B9B]">
+                    <Laptop className="h-6 w-6" aria-hidden="true" />
                   </div>
                   <h4 className="font-display text-base font-bold text-[#13243C]">
                     Windows Laptop / PC
                   </h4>
                 </div>
                 {selectedOs === 'windows' && (
-                  <span className="font-mono text-[11px] font-semibold text-[#B8354B]">
+                  <span className="rounded-full bg-[#B8354B] px-2.5 py-0.5 text-[11px] font-semibold text-[#FFFCF7]">
                     Selected
                   </span>
                 )}
@@ -114,24 +114,24 @@ export function OperatingSystemSelector() {
           {/* MacBook / macOS Card */}
           <div
             onClick={() => setSelectedOs('macos')}
-            className={`flex flex-col justify-between rounded-xl border p-5 transition-colors cursor-pointer ${
+            className={`flex flex-col justify-between rounded-xl border-2 p-5 transition-all cursor-pointer ${
               selectedOs === 'macos'
-                ? 'border-[#DE546A] bg-[#FDF1F3]/45'
+                ? 'border-[#DE546A] bg-[#FDF1F3]/60 shadow-md shadow-[#DE546A]/10'
                 : 'border-[#E5DEC9] bg-[#F8F5EE]/70 opacity-85 hover:opacity-100'
             }`}
           >
             <div className="space-y-3">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#E5DEC9] bg-[#FFFCF7] text-[#1E3A5F]">
-                    <Apple className="h-4 w-4" aria-hidden="true" />
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#13243C] text-[#F48B9B]">
+                    <Apple className="h-6 w-6" aria-hidden="true" />
                   </div>
                   <h4 className="font-display text-base font-bold text-[#13243C]">
                     MacBook / macOS
                   </h4>
                 </div>
                 {selectedOs === 'macos' && (
-                  <span className="font-mono text-[11px] font-semibold text-[#B8354B]">
+                  <span className="rounded-full bg-[#B8354B] px-2.5 py-0.5 text-[11px] font-semibold text-[#FFFCF7]">
                     Selected
                   </span>
                 )}
@@ -170,28 +170,34 @@ export function OperatingSystemSelector() {
       </div>
 
       {/* Important Warning: Read Before Installing Ubuntu */}
-      <div className="rounded-xl border border-[#F3C5CE] bg-[#FDF1F3] p-5 sm:p-6">
-        <div className="flex items-start gap-3">
-          <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-[#B8354B]" aria-hidden="true" />
-          <div className="space-y-3">
-            <h4 className="font-display text-base font-bold text-[#13243C]">
-              Read Before Installing Ubuntu
-            </h4>
-            <p className="text-sm leading-relaxed text-[#33465F]">
-              Installing or dual-booting an operating system may involve modifying disk partitions
-              and boot settings.
-            </p>
-            <p className="text-sm font-medium text-[#13243C]">Before proceeding:</p>
-            <ul className="space-y-1.5 text-sm text-[#33465F] list-disc pl-5">
-              {WARNING_POINTS.map((point) => (
-                <li key={point}>{point}</li>
-              ))}
-            </ul>
-            <p className="text-sm font-medium leading-relaxed text-[#B8354B]">
-              Never proceed with an unfamiliar disk operation simply to finish the installation
-              quickly.
-            </p>
-          </div>
+      <div className="overflow-hidden rounded-xl border-2 border-[#E8C46A] bg-[#FFF6DF]">
+        <div className="flex items-center gap-3 bg-[#F7D58B] px-5 py-3.5">
+          <AlertTriangle className="h-6 w-6 shrink-0 text-[#13243C]" aria-hidden="true" />
+          <h4 className="font-display text-base font-bold text-[#13243C] sm:text-lg">
+            Read Before Installing Ubuntu
+          </h4>
+        </div>
+        <div className="space-y-4 p-5 sm:p-6">
+          <p className="text-sm leading-relaxed text-[#5A4310]">
+            Installing or dual-booting an operating system may involve modifying disk partitions
+            and boot settings.
+          </p>
+          <p className="text-sm font-semibold text-[#13243C]">Before proceeding:</p>
+          <ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            {WARNING_POINTS.map((point) => (
+              <li
+                key={point}
+                className="flex items-start gap-3 rounded-lg border border-[#E8C46A] bg-[#FFFCF7] p-3 text-sm leading-relaxed text-[#33465F]"
+              >
+                <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#9A6B00]" aria-hidden="true" />
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="rounded-lg bg-[#B8354B] px-4 py-3 text-sm font-semibold leading-relaxed text-[#FFFCF7]">
+            Never proceed with an unfamiliar disk operation simply to finish the installation
+            quickly.
+          </p>
         </div>
       </div>
     </div>

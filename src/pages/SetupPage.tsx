@@ -1,11 +1,30 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, Calendar, Check, Info } from 'lucide-react';
+import {
+  AlertTriangle,
+  ArrowLeft,
+  BatteryCharging,
+  BookOpen,
+  Bot,
+  Box,
+  Calendar,
+  Check,
+  HardDrive,
+  Info,
+  Laptop,
+  ListChecks,
+  MonitorCog,
+  Save,
+  Terminal,
+  Wifi,
+} from 'lucide-react';
 import { campConfig } from '../config/campConfig';
 import { INSTALLATION_GUIDES } from '../config/setupGuides';
 import { LockedWeekPage } from '../components/LockedWeekPage';
 import { StatusBadge } from '../components/StatusBadge';
 import { SetupStep } from '../components/setup/SetupStep';
+import { SectionCard } from '../components/setup/SectionCard';
+import { StepTimeline } from '../components/setup/StepTimeline';
 import { InstallationGuideLink } from '../components/setup/InstallationGuideLink';
 import { OperatingSystemSelector } from '../components/setup/OperatingSystemSelector';
 import { VerificationCheckpoint } from '../components/setup/VerificationCheckpoint';
@@ -42,14 +61,26 @@ const TOC_ITEMS = [
 ] as const;
 
 const BEFORE_YOU_BEGIN_ITEMS = [
-  'Use a laptop or desktop computer for the installation process.',
-  'Ensure you have a stable internet connection.',
-  'Keep your laptop connected to a charger during lengthy installations.',
-  'Make sure you have sufficient free storage space.',
-  'Save your work and back up important files before making changes to your operating system.',
-  'Read the complete installation guide before starting each major procedure.',
-  'Follow the instructions for your operating system.',
-  'Do not rush through disk partitioning, BIOS settings, or operating system installation.',
+  { icon: Laptop, text: 'Use a laptop or desktop computer for the installation process.' },
+  { icon: Wifi, text: 'Ensure you have a stable internet connection.' },
+  {
+    icon: BatteryCharging,
+    text: 'Keep your laptop connected to a charger during lengthy installations.',
+  },
+  { icon: HardDrive, text: 'Make sure you have sufficient free storage space.' },
+  {
+    icon: Save,
+    text: 'Save your work and back up important files before making changes to your operating system.',
+  },
+  {
+    icon: BookOpen,
+    text: 'Read the complete installation guide before starting each major procedure.',
+  },
+  { icon: MonitorCog, text: 'Follow the instructions for your operating system.' },
+  {
+    icon: AlertTriangle,
+    text: 'Do not rush through disk partitioning, BIOS settings, or operating system installation.',
+  },
 ];
 
 const CAD_STEPS = [
@@ -133,9 +164,21 @@ export function SetupPage() {
   };
 
   const stageProgress = [
-    { key: 'cad' as const, num: '01', label: 'CAD', targetId: 'cad-installation' },
-    { key: 'ubuntu' as const, num: '02', label: 'Ubuntu 22.04', targetId: 'ubuntu-setup' },
-    { key: 'ros2' as const, num: '03', label: 'ROS 2 & Gazebo', targetId: 'ros2-installation' },
+    { key: 'cad' as const, num: '01', label: 'CAD', icon: Box, targetId: 'cad-installation' },
+    {
+      key: 'ubuntu' as const,
+      num: '02',
+      label: 'Ubuntu 22.04',
+      icon: Terminal,
+      targetId: 'ubuntu-setup',
+    },
+    {
+      key: 'ros2' as const,
+      num: '03',
+      label: 'ROS 2 & Gazebo',
+      icon: Bot,
+      targetId: 'ros2-installation',
+    },
   ];
 
   const completedStages = stageProgress.filter((s) => stepVerified[s.key]).length;
@@ -153,32 +196,82 @@ export function SetupPage() {
             <span>Back to Home</span>
           </Link>
 
-          <div className="flex flex-wrap items-start justify-between gap-4">
-            <div className="max-w-3xl space-y-3">
-              <div className="flex flex-wrap items-center gap-2.5 font-mono text-xs font-semibold tracking-wide text-[#B8354B]">
-                <span className="inline-flex items-center gap-1.5">
-                  <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Setup Deadline: December 4, 2026</span>
-                </span>
-                <span aria-hidden="true" className="text-[#C8BFA8]">·</span>
-                <span className="text-[#5A6C84]">{preCamp.subtitle}</span>
+          <div className="rounded-2xl bg-[#13243C] p-5 sm:p-8">
+            <div className="flex flex-wrap items-start justify-between gap-4">
+              <div className="space-y-3">
+                <div className="flex flex-wrap items-center gap-2.5 text-xs font-semibold">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#B8354B] px-3 py-1 text-[#FFFCF7]">
+                    <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Setup Deadline: December 1, 2026</span>
+                  </span>
+                  <span className="text-[#C5D3E6]">{preCamp.subtitle}</span>
+                </div>
+
+                <h1 className="font-display text-3xl font-extrabold tracking-[-0.025em] text-[#FFFCF7] sm:text-4xl">
+                  Pre-Camp <span className="text-[#F48B9B]">Setup</span>
+                </h1>
               </div>
 
-              <h1 className="font-display text-3xl font-extrabold tracking-[-0.025em] text-[#13243C] sm:text-4xl">
-                Pre-Camp <span className="text-[#B8354B]">Setup</span>
-              </h1>
-
-              <div
-                aria-hidden="true"
-                className="h-[3px] w-12 rounded-full bg-gradient-to-r from-[#DE546A] to-[#1E3A5F]"
-              />
+              <span className="inline-flex shrink-0 rounded-md bg-[#FFFCF7]">
+                <StatusBadge released={preCamp.released} />
+              </span>
             </div>
 
-            <StatusBadge released={preCamp.released} />
+            {/* Compact 3-Stage Progress Indicator */}
+            <ol className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
+              {stageProgress.map(({ key, num, label, icon: Icon, targetId }) => {
+                const isDone = stepVerified[key];
+                return (
+                  <li key={key}>
+                    <button
+                      type="button"
+                      onClick={() => scrollToSection(targetId)}
+                      className={`flex w-full items-center gap-4 rounded-xl border p-4 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F48B9B] ${
+                        isDone
+                          ? 'border-[#6FBF8E] bg-[#1F5133]'
+                          : 'border-[#3A567D] bg-[#1E3A5F] hover:border-[#F48B9B]'
+                      }`}
+                    >
+                      <span
+                        className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#FFFCF7] ${
+                          isDone ? 'bg-[#2F7D4F]' : 'bg-[#B8354B]'
+                        }`}
+                      >
+                        {isDone ? (
+                          <Check className="h-5 w-5" aria-label="Verified" />
+                        ) : (
+                          <Icon className="h-5 w-5" aria-hidden="true" />
+                        )}
+                      </span>
+                      <span>
+                        <span className="block font-mono text-xs font-semibold text-[#C5D3E6]">
+                          {num}
+                        </span>
+                        <span className="block text-base font-semibold text-[#FFFCF7]">
+                          {label}
+                        </span>
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ol>
+
+            <div className="mt-4 flex items-center gap-3">
+              <div aria-hidden="true" className="h-2 flex-1 overflow-hidden rounded-full bg-[#2B466B]">
+                <div
+                  className="h-full rounded-full bg-[#6FBF8E] transition-[width] duration-300"
+                  style={{ width: `${(completedStages / stageProgress.length) * 100}%` }}
+                />
+              </div>
+              <span className="font-mono text-xs font-semibold text-[#F8F5EE] tabular-nums">
+                {completedStages} of 3 stages verified
+              </span>
+            </div>
           </div>
 
           <div className="mt-6 max-w-3xl space-y-3 text-sm leading-relaxed text-[#33465F] sm:text-base">
-            <p className="font-semibold text-[#13243C]">
+            <p className="font-display text-lg font-bold text-[#13243C]">
               Welcome to the AMC Winter Camp 2026!
             </p>
             <p>
@@ -194,111 +287,74 @@ export function SetupPage() {
               complete the verification checks, and make sure your software is working before
               proceeding.
             </p>
-            <p className="font-medium text-[#13243C]">
-              The official Winter Camp begins on December 5, 2026. Please complete your setup by
-              December 4.
-            </p>
           </div>
+          <p className="mt-4 flex max-w-3xl items-start gap-3 rounded-xl border border-[#E8C46A] bg-[#FFF6DF] p-4 text-sm font-semibold text-[#5A4310]">
+            <Calendar className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>
+              The Winter Camp begins on November 30, 2026, and Week 1 starts on December 2. Please
+              complete your setup by December 1.
+            </span>
+          </p>
 
-          {/* Compact 3-Stage Progress Indicator + Internal Table of Contents */}
-          <div className="mt-8 space-y-4 border-t border-[#EFE9DC] pt-6">
-            <div className="flex flex-col gap-3 rounded-xl border border-[#E5DEC9] bg-[#F8F5EE] p-4 sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-                {stageProgress.map((stage, idx) => {
-                  const isDone = stepVerified[stage.key];
-                  return (
-                    <div key={stage.key} className="flex items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() => scrollToSection(stage.targetId)}
-                        className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A5F] ${
-                          isDone
-                            ? 'border-[#1E3A5F] bg-[#1E3A5F] text-[#FFFCF7]'
-                            : 'border-[#E5DEC9] bg-[#FFFCF7] text-[#33465F] hover:border-[#DE546A] hover:text-[#B8354B]'
-                        }`}
-                      >
-                        {isDone ? (
-                          <Check className="h-3 w-3" aria-hidden="true" />
-                        ) : (
-                          <span className="font-mono text-[#B8354B]">{stage.num}</span>
-                        )}
-                        <span>{stage.label}</span>
-                      </button>
-                      {idx < stageProgress.length - 1 && (
-                        <span aria-hidden="true" className="text-xs text-[#9DB0C7]">
-                          →
-                        </span>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-
-              <span className="font-mono text-xs font-semibold text-[#1E3A5F] tabular-nums shrink-0">
-                {completedStages} of 3 stages verified
-              </span>
-            </div>
-
-            {/* Table of Contents */}
-            <nav aria-label="Setup page table of contents" className="flex flex-wrap items-center gap-2">
-              <span className="mr-1 font-mono text-[11px] font-semibold text-[#5A6C84] uppercase">
-                Jump to:
-              </span>
-              {TOC_ITEMS.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => scrollToSection(item.id)}
-                  className="rounded-md border border-[#E5DEC9] bg-[#FFFCF7] px-3 py-1.5 text-xs font-medium text-[#33465F] transition-colors hover:border-[#DE546A] hover:bg-[#FDF1F3] hover:text-[#B8354B] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A5F]"
-                >
-                  {item.label}
-                </button>
-              ))}
-            </nav>
-          </div>
+          {/* Table of Contents */}
+          <nav
+            aria-label="Setup page table of contents"
+            className="mt-6 flex flex-wrap items-center gap-2 border-t border-[#EFE9DC] pt-6"
+          >
+            <span className="mr-1 font-mono text-[11px] font-semibold text-[#5A6C84] uppercase">
+              Jump to:
+            </span>
+            {TOC_ITEMS.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => scrollToSection(item.id)}
+                className="rounded-full border border-[#E5DEC9] bg-[#FFFCF7] px-3.5 py-1.5 text-xs font-medium text-[#33465F] transition-colors hover:border-[#DE546A] hover:bg-[#FDF1F3] hover:text-[#B8354B] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A5F]"
+              >
+                {item.label}
+              </button>
+            ))}
+          </nav>
         </div>
       </div>
 
       {/* Main Content */}
       <div className="mx-auto max-w-5xl space-y-12 px-4 py-12 sm:px-6 lg:px-8">
         {/* Before You Begin */}
-        <section
+        <SectionCard
           id="before-you-begin"
-          className="scroll-mt-24 rounded-2xl border border-[#E5DEC9] bg-[#FFFCF7] p-6 shadow-xs sm:p-8"
-        >
-          <div className="space-y-2 border-b border-[#EFE9DC] pb-4">
-            <p className="font-mono text-xs font-semibold tracking-wider text-[#B8354B]">
-              PREPARATION GUIDELINES
-            </p>
-            <h2 className="font-display text-2xl font-extrabold tracking-[-0.02em] text-[#13243C] sm:text-3xl">
+          icon={ListChecks}
+          eyebrow="PREPARATION GUIDELINES"
+          title={
+            <>
               Before You <span className="text-[#B8354B]">Begin</span>
-            </h2>
-            <p className="text-sm text-[#4B5E77]">Please keep the following in mind:</p>
-          </div>
-
-          <ul className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
-            {BEFORE_YOU_BEGIN_ITEMS.map((item, idx) => (
+            </>
+          }
+          intro={<p>Please keep the following in mind:</p>}
+        >
+          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {BEFORE_YOU_BEGIN_ITEMS.map(({ icon: Icon, text }) => (
               <li
-                key={item}
-                className="flex items-start gap-3 rounded-xl border border-[#E5DEC9] bg-[#F8F5EE] p-4"
+                key={text}
+                className="flex items-center gap-4 rounded-xl border border-[#E5DEC9] bg-[#F8F5EE] p-4"
               >
-                <span className="mt-0.5 font-mono text-xs font-semibold text-[#B8354B] tabular-nums shrink-0">
-                  0{idx + 1}.
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#EAF0F8] text-[#1E3A5F]">
+                  <Icon className="h-5 w-5" aria-hidden="true" />
                 </span>
-                <span className="text-sm leading-relaxed text-[#33465F]">{item}</span>
+                <span className="text-sm leading-relaxed text-[#33465F]">{text}</span>
               </li>
             ))}
           </ul>
 
-          <div className="mt-5 flex items-start gap-3 rounded-xl border border-[#E5DEC9] bg-[#F8F5EE] px-4 py-3.5 text-sm text-[#33465F]">
-            <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#1E3A5F]" aria-hidden="true" />
+          <div className="mt-5 flex items-start gap-3 rounded-xl border border-[#E8C46A] bg-[#FFF6DF] px-4 py-3.5 text-sm text-[#5A4310]">
+            <Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
             <p>
               <strong className="font-semibold text-[#13243C]">Important:</strong> The
               installation guides are hosted on the official AMC GitHub repository. Each guide opens
               in a new tab so you can keep this checklist open while following the instructions.
             </p>
           </div>
-        </section>
+        </SectionCard>
 
         {/* Vertical Step-by-Step Progression: 01 -> 02 -> 03 */}
         <div className="space-y-10">
@@ -308,6 +364,7 @@ export function SetupPage() {
             stepNumber="01"
             heading="Install Your CAD Software"
             subheading="Computer-Aided Design (CAD)"
+            icon={Box}
             completed={stepVerified.cad}
           >
             <div className="space-y-3 text-sm leading-relaxed text-[#33465F] sm:text-base">
@@ -326,24 +383,10 @@ export function SetupPage() {
               </p>
             </div>
 
-            <div className="space-y-3">
-              <h3 className="font-display text-lg font-bold text-[#13243C]">
-                What you need to do
-              </h3>
-              <ol className="space-y-2 text-sm leading-relaxed text-[#33465F]">
-                {CAD_STEPS.map((step, idx) => (
-                  <li key={step} className="flex items-start gap-3">
-                    <span className="mt-0.5 font-mono text-xs font-semibold text-[#B8354B] tabular-nums shrink-0">
-                      {idx + 1}.
-                    </span>
-                    <span>{step}</span>
-                  </li>
-                ))}
-              </ol>
-            </div>
+            <StepTimeline steps={CAD_STEPS} />
 
-            <div className="flex items-start gap-3 rounded-xl border border-[#F3C5CE] bg-[#FDF1F3] px-4 py-3.5 text-sm text-[#33465F]">
-              <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#B8354B]" aria-hidden="true" />
+            <div className="flex items-start gap-3 rounded-xl border border-[#E8C46A] bg-[#FFF6DF] px-4 py-3.5 text-sm text-[#5A4310]">
+              <Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
               <p>
                 SolidWorks is primarily intended for Windows. macOS users should follow the
                 guide&apos;s alternative software instructions. Do not attempt to install
@@ -380,6 +423,8 @@ export function SetupPage() {
             stepNumber="02"
             heading="Prepare Your Linux Environment"
             subheading="Ubuntu 22.04 LTS"
+            icon={Terminal}
+            accent="coral"
             completed={stepVerified.ubuntu}
           >
             <div className="space-y-3 text-sm leading-relaxed text-[#33465F] sm:text-base">
@@ -419,6 +464,7 @@ export function SetupPage() {
             stepNumber="03"
             heading="Install ROS 2 and Simulation Tools"
             subheading="ROS 2 Humble and Gazebo"
+            icon={Bot}
             completed={stepVerified.ros2}
             isLast
           >
@@ -436,21 +482,7 @@ export function SetupPage() {
               </p>
             </div>
 
-            <div className="space-y-3">
-              <h3 className="font-display text-lg font-bold text-[#13243C]">
-                What you need to do
-              </h3>
-              <ol className="space-y-2 text-sm leading-relaxed text-[#33465F]">
-                {ROS2_STEPS.map((step, idx) => (
-                  <li key={step} className="flex items-start gap-3">
-                    <span className="mt-0.5 font-mono text-xs font-semibold text-[#B8354B] tabular-nums shrink-0">
-                      {idx + 1}.
-                    </span>
-                    <span>{step}</span>
-                  </li>
-                ))}
-              </ol>
-            </div>
+            <StepTimeline steps={ROS2_STEPS} />
 
             <div className="space-y-2.5">
               <p className="font-mono text-xs font-semibold tracking-wider text-[#5A6C84] uppercase">

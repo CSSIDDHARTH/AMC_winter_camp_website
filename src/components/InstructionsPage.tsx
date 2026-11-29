@@ -1,6 +1,7 @@
 import { Download, PlayCircle } from 'lucide-react';
 import { WeekInstructionsContent } from '../content/types';
 import { MarkdownRenderer } from './MarkdownRenderer';
+import { VisualInstructions } from './VisualInstructions';
 
 interface InstructionsPageProps {
   content: WeekInstructionsContent | null;
@@ -17,12 +18,16 @@ export function InstructionsPage({ content }: InstructionsPageProps) {
     );
   }
 
+  if (content.guide) {
+    return <VisualInstructions guide={content.guide} />;
+  }
+
   const sections = [
     { id: 'overview', title: 'Overview', body: content.overviewMarkdown },
-    { id: 'prerequisites', title: 'Prerequisites', body: content.prerequisitesMarkdown },
     { id: 'installation', title: 'Software Installation', body: content.softwareInstallationMarkdown },
+    { id: 'prerequisites', title: 'Prerequisites', body: content.prerequisitesMarkdown },
     { id: 'resources', title: 'Learning Resources', body: content.learningResourcesMarkdown },
-    { id: 'procedures', title: 'Detailed Step-by-Step Procedures', body: content.proceduresMarkdown },
+    { id: 'procedures', title: 'How to Complete Each Task', body: content.proceduresMarkdown },
     { id: 'troubleshooting', title: 'Troubleshooting', body: content.troubleshootingMarkdown },
   ];
 

@@ -1,19 +1,12 @@
-import React from 'react';
-import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
+import { Menu } from 'lucide-react';
 
-export function Navbar() {
-  const location = useLocation();
-  const navigate = useNavigate();
+interface NavbarProps {
+  menuOpen: boolean;
+  onOpenMenu: () => void;
+}
 
-  const handleExploreRoadmapClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
-    if (location.pathname === '/') {
-      event.preventDefault();
-      document.getElementById('roadmap')?.scrollIntoView({ behavior: 'smooth' });
-    } else {
-      navigate('/#roadmap');
-    }
-  };
-
+export function Navbar({ menuOpen, onOpenMenu }: NavbarProps) {
   return (
     <header className="sticky top-3 z-40 px-4 sm:px-6 lg:px-8 pointer-events-none">
       <div className="pointer-events-auto mx-auto flex h-13 max-w-5xl items-center justify-between gap-4 lg:gap-6 rounded-full border border-[#E5DEC9] bg-[#FFFCF7]/92 px-4 sm:px-6 shadow-sm shadow-[#13243C]/5 backdrop-blur-md">
@@ -102,16 +95,17 @@ export function Navbar() {
           </NavLink>
         </nav>
 
-        {/* Zone 3: Single Primary Action */}
-        <div className="flex items-center shrink-0">
-          <a
-            href="/#roadmap"
-            onClick={handleExploreRoadmapClick}
-            className="inline-flex items-center justify-center rounded-full bg-[#1E3A5F] px-4 py-1.5 text-xs font-semibold text-[#FFFCF7] transition-colors hover:bg-[#B8354B] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A5F] focus-visible:ring-offset-2"
-          >
-            Roadmap
-          </a>
-        </div>
+        {/* Zone 3: Menu button (mobile and tablet) */}
+        <button
+          type="button"
+          onClick={onOpenMenu}
+          aria-haspopup="dialog"
+          aria-expanded={menuOpen}
+          className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-[#1E3A5F] px-3.5 text-xs font-semibold text-[#FFFCF7] transition-colors hover:bg-[#B8354B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A5F] focus-visible:ring-offset-2 lg:hidden"
+        >
+          <Menu className="h-4 w-4" aria-hidden="true" />
+          <span>Menu</span>
+        </button>
       </div>
     </header>
   );

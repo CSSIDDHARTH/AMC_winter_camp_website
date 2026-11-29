@@ -93,6 +93,11 @@ function renderInlineFormatting(text: string): React.ReactNode[] {
   });
 }
 
+/** Renders a single line of inline Markdown without a wrapping block element. */
+export function InlineMarkdown({ text }: { text: string }) {
+  return <>{renderInlineFormatting(text)}</>;
+}
+
 interface MarkdownRendererProps {
   content: string;
 }

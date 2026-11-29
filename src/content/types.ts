@@ -13,7 +13,59 @@ export interface EmbeddedVideo {
   caption?: string;
 }
 
+export type GuideIcon =
+  | 'setup'
+  | 'learn'
+  | 'practise'
+  | 'build'
+  | 'check'
+  | 'sketch'
+  | 'extrude'
+  | 'cut'
+  | 'fillet'
+  | 'revolve'
+  | 'shell'
+  | 'sweep'
+  | 'pattern'
+  | 'text'
+  | 'assembly';
+
+/** Structured, visual layout for the Instructions tab. Text accepts inline Markdown. */
+export interface InstructionsGuide {
+  intro: string;
+  journey: {
+    icon: GuideIcon;
+    title: string;
+    text: string;
+    /** Section id on this page. Omit to link to the Tasks tab. */
+    anchor?: string;
+  }[];
+  installation: { text: string; linkLabel: string; linkUrl: string; footnote: string };
+  prerequisites: { intro: string; items: string[] };
+  tutorials: {
+    intro: string;
+    items: { software: string; tag: string; title: string; url: string }[];
+  };
+  practice: {
+    items: { when: string; detail?: string; text: string; taskSlug?: string }[];
+    reminder: string;
+  };
+  tools: {
+    intro: string;
+    items: { icon: GuideIcon; name: string; alias?: string; use: string }[];
+  };
+  explore: { intro: string; links: { label: string; url: string }[] };
+  workflow: {
+    intro: string;
+    steps: { title: string; text: string }[];
+    checks: string[];
+  };
+  troubleshooting: { items: { problem: string; fix: string }[]; help: string };
+}
+
 export interface WeekInstructionsContent {
+  /** When provided, replaces the Markdown sections with the visual layout. */
+  guide?: InstructionsGuide;
   overviewMarkdown: string;
   prerequisitesMarkdown: string;
   softwareInstallationMarkdown: string;
@@ -24,16 +76,52 @@ export interface WeekInstructionsContent {
   videos?: EmbeddedVideo[];
 }
 
+export interface SubtaskContent {
+  code: string;
+  title: string;
+  steps: string[];
+}
+
+/** Text fields accept inline Markdown: **bold** and links. */
+export interface TaskPageContent {
+  /** URL segment: /week/:weekId/tasks/:slug */
+  slug: string;
+  label: string;
+  title: string;
+  isOptional: boolean;
+  deadline?: { short: string; full: string };
+  deliverables?: string[];
+  notice?: string;
+  skills: string[];
+  summary: string;
+  subtasks: SubtaskContent[];
+  designNotes: string[];
+  hints: string;
+  selfCheck: string[];
+}
+
 export interface WeekTasksContent {
   objectivesMarkdown: string;
   problemStatementsMarkdown: string;
+  /** When provided, each task gets its own page with a switcher in the Tasks tab. */
+  taskPages?: TaskPageContent[];
   requirementsMarkdown: string;
   expectedOutputsMarkdown: string;
   evaluationCriteriaMarkdown: string;
   downloads?: DownloadableResource[];
 }
 
+export interface TaskSubmissionForm {
+  label: string;
+  title: string;
+  deadline: string;
+  folderName: string;
+  url: string;
+}
+
 export interface WeekSubmissionContent {
+  /** One form per task. When provided, replaces the single form and deadline block. */
+  taskForms?: TaskSubmissionForm[];
   guidelinesMarkdown: string;
   requiredDeliverables: string[];
   deadlineText: string;
