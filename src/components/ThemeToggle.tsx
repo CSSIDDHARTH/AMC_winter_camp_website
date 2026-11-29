@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { Moon, Sun } from 'lucide-react';
 
-const STORAGE_KEY = 'amc-theme';
-
-/** Switches between the light and dark themes. `index.html` sets the initial one. */
+/**
+ * Switches between the light and dark themes. The site always opens in light;
+ * the choice is deliberately not saved, so a reload returns to light.
+ */
 export function ThemeToggle() {
   const [isDark, setIsDark] = useState(() => document.documentElement.classList.contains('dark'));
 
@@ -14,11 +15,6 @@ export function ThemeToggle() {
     document
       .querySelector('meta[name="theme-color"]')
       ?.setAttribute('content', next ? '#0B1220' : '#F8F5EE');
-    try {
-      window.localStorage.setItem(STORAGE_KEY, next ? 'dark' : 'light');
-    } catch {
-      // The choice lasts for this visit when storage is unavailable.
-    }
   };
 
   const label = isDark ? 'Switch to light theme' : 'Switch to dark theme';
