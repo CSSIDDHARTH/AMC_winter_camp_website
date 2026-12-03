@@ -37,7 +37,7 @@ export function SetupChecklist({
           Ready for <span className="text-[color:var(--text-b8354b)]">Winter Camp?</span>
         </>
       }
-      intro={<p>Before December 2, make sure you have completed the following preparations.</p>}
+      intro={<p>Before December 3, make sure you have completed the following preparations.</p>}
       aside={
         <button
           type="button"
@@ -110,7 +110,7 @@ export function SetupChecklist({
                 Great work! Your software environment is prepared.
               </p>
               <p className="text-sm leading-relaxed text-[color:var(--text-33465f)]">
-                Week 1 begins on December 2, 2026. Keep your installation
+                The Winter Camp officially begins on December 3, 2026. Keep your installation
                 guides bookmarked, as you may need to refer to them during the camp.
               </p>
               <p className="text-sm font-semibold text-[color:var(--text-b8354b)]">See you in Week 1!</p>

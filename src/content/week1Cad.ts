@@ -19,10 +19,10 @@ import type { InstructionsGuide, ReleasedWeekContent, TaskPageContent } from './
 // ---------------------------------------------------------------------------
 
 const DEADLINES = {
-  task1: { short: '4 Dec', full: '4 December 2026, 11:59 PM IST' },
-  task2: { short: '6 Dec', full: '6 December 2026, 11:59 PM IST' },
+  task1: { short: '5 Dec', full: '5 December 2026, 11:59 PM IST' },
+  task2: { short: '7 Dec', full: '7 December 2026, 11:59 PM IST' },
   /** Also the overall deadline for Week 1. */
-  bonus: { short: '8 Dec', full: '8 December 2026, 11:59 PM IST' },
+  bonus: { short: '9 Dec', full: '9 December 2026, 11:59 PM IST' },
 };
 
 /** Submitted for every task, including the bonus. */

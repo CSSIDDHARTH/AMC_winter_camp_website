@@ -161,7 +161,7 @@ export function HeroSection() {
             <span aria-hidden="true" className="text-[#9DB0C7]">/</span>
             <span>{campSchedule.campDateRange}</span>
             <span aria-hidden="true" className="text-[#9DB0C7]">/</span>
-            <span>23 Days · 03 Structured Weeks</span>
+            <span>21 Days · 03 Structured Weeks</span>
             <span aria-hidden="true" className="text-[#9DB0C7]">/</span>
             <span>CAD · ROS 2 · UAV Systems</span>
           </div>

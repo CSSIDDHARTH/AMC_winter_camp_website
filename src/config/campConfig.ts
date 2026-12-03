@@ -43,10 +43,10 @@ export interface CampConfig {
 export const campSchedule: CampSchedule = {
   campTitle: 'AMC WINTER CAMP 2026',
   campTagline: 'Your First Flight Into Innovation.',
-  campDateRange: 'November 30 – December 22, 2026',
-  campDurationLabel: '23 days',
-  preCampHeroNote: 'Pre-Camp Software Setup: November 30 – December 1',
-  footerLabel: 'AMC Winter Camp 2026 (November 30 – December 22, 2026)',
+  campDateRange: 'December 3–23, 2026',
+  campDurationLabel: '21 days',
+  preCampHeroNote: 'Pre-Camp Software Setup: December 1–2',
+  footerLabel: 'AMC Winter Camp 2026 (December 3–23, 2026)',
 };
 
 export const campConfig: CampConfig = {
@@ -54,11 +54,11 @@ export const campConfig: CampConfig = {
     title: 'Pre-Camp Setup',
     subtitle: 'Get Ready for Your First Flight',
     description:
-      'During the first two days of the Winter Camp, participants are expected to install and configure the required software. This two-day preparation phase ensures that everyone is ready to begin the hands-on learning modules from December 2.',
-    startDate: '2026-11-30',
-    endDate: '2026-12-01',
-    dateLabel: 'November 30 – December 1, 2026',
-    shortDateLabel: 'till Dec 1, 2026',
+      'Before the Winter Camp officially begins, participants are expected to install and configure the required software. This two-day preparation phase ensures that everyone is ready to begin the hands-on learning modules from December 3.',
+    startDate: '2026-12-01',
+    endDate: '2026-12-02',
+    dateLabel: 'December 1–2, 2026',
+    shortDateLabel: 'till Dec 2, 2026',
     released: true,
   },
   weeks: {
@@ -66,10 +66,10 @@ export const campConfig: CampConfig = {
       id: 1,
       title: 'Computer-Aided Design',
       shortTitle: 'CAD',
-      releaseDate: '2026-12-02',
-      endDate: '2026-12-08',
-      dateRange: 'December 2–8, 2026',
-      released: false,
+      releaseDate: '2026-12-03',
+      endDate: '2026-12-09',
+      dateRange: 'December 3–9, 2026',
+      released: true,
       roadmapTitle: 'Week 1 — Computer-Aided Design (CAD)',
       description:
         'Introduction to 3D modelling, parametric design, mechanical components and assemblies.',
@@ -78,9 +78,9 @@ export const campConfig: CampConfig = {
       id: 2,
       title: 'ROS 2',
       shortTitle: 'ROS 2',
-      releaseDate: '2026-12-09',
-      endDate: '2026-12-15',
-      dateRange: 'December 9–15, 2026',
+      releaseDate: '2026-12-10',
+      endDate: '2026-12-16',
+      dateRange: 'December 10–16, 2026',
       released: false,
       roadmapTitle: 'Week 2 — ROS 2',
       description:
@@ -90,9 +90,9 @@ export const campConfig: CampConfig = {
       id: 3,
       title: 'Component Selection',
       shortTitle: 'Component Selection',
-      releaseDate: '2026-12-16',
-      endDate: '2026-12-22',
-      dateRange: 'December 16–22, 2026',
+      releaseDate: '2026-12-17',
+      endDate: '2026-12-23',
+      dateRange: 'December 17–23, 2026',
       released: false,
       roadmapTitle: 'Week 3 — Component Selection',
       description:

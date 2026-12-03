@@ -202,7 +202,7 @@ export function SetupPage() {
                 <div className="flex flex-wrap items-center gap-2.5 text-xs font-semibold">
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-[#B8354B] px-3 py-1 text-[#FFFCF7]">
                     <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Setup Deadline: December 1, 2026</span>
+                    <span>Setup Deadline: December 2, 2026</span>
                   </span>
                   <span className="text-[#C5D3E6]">{preCamp.subtitle}</span>
                 </div>
@@ -291,8 +291,8 @@ export function SetupPage() {
           <p className="mt-4 flex max-w-3xl items-start gap-3 rounded-xl border border-[color:var(--border-e8c46a)] bg-[color:var(--bg-fff6df)] p-4 text-sm font-semibold text-[color:var(--text-5a4310)]">
             <Calendar className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
             <span>
-              The Winter Camp begins on November 30, 2026, and Week 1 starts on December 2. Please
-              complete your setup by December 1.
+              The official Winter Camp begins on December 3, 2026. Please complete your setup by
+              December 2.
             </span>
           </p>
 

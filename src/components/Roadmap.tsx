@@ -355,7 +355,7 @@ export function Roadmap() {
                     Pre-Camp Setup — Software Installation &amp; Environment Setup
                   </h3>
                   <p className="text-sm leading-relaxed text-[color:var(--text-4b5e77)]">
-                    Complete required software installations and platform setup before Week 1 begins on December 2.
+                    Complete required software installations and platform setup before Week 1 begins on December 3.
                   </p>
                 </div>
               </div>
