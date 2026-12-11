@@ -28,7 +28,11 @@ export type GuideIcon =
   | 'sweep'
   | 'pattern'
   | 'text'
-  | 'assembly';
+  | 'assembly'
+  | 'terminal'
+  | 'vision'
+  | 'tune'
+  | 'code';
 
 /** Structured, visual layout for the Instructions tab. Text accepts inline Markdown. */
 export interface InstructionsGuide {
@@ -43,8 +47,11 @@ export interface InstructionsGuide {
   installation: { text: string; linkLabel: string; linkUrl: string; footnote: string };
   prerequisites: { intro: string; items: string[] };
   tutorials: {
+    /** Defaults to the video tutorial heading. */
+    heading?: string;
     intro: string;
-    items: { software: string; tag: string; title: string; url: string }[];
+    /** Leave `url` blank until the material is ready; the card shows "coming soon". */
+    items: { software: string; tag: string; title: string; url: string; icon?: GuideIcon }[];
   };
   practice: {
     items: { when: string; detail?: string; text: string; taskSlug?: string }[];
@@ -54,7 +61,7 @@ export interface InstructionsGuide {
     intro: string;
     items: { icon: GuideIcon; name: string; alias?: string; use: string }[];
   };
-  explore: { intro: string; links: { label: string; url: string }[] };
+  explore?: { intro: string; links: { label: string; url: string }[] };
   workflow: {
     intro: string;
     steps: { title: string; text: string }[];
@@ -98,6 +105,11 @@ export interface TaskPageContent {
   designNotes: string[];
   hints: string;
   selfCheck: string[];
+  images?: { src: string; alt: string }[];
+  /** Targets or limits shown under the sub-tasks. */
+  targets?: { title: string; markdown: string };
+  /** External reference material, such as the full task sheet. */
+  resources?: { label: string; url: string }[];
 }
 
 export interface WeekTasksContent {
@@ -114,8 +126,10 @@ export interface WeekTasksContent {
 export interface TaskSubmissionForm {
   label: string;
   title: string;
-  deadline: string;
+  /** Leave out until announced. */
+  deadline?: string;
   folderName: string;
+  /** Leave blank until the form is ready. */
   url: string;
 }
 

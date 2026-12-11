@@ -7,6 +7,10 @@ export const INSTALLATION_GUIDES = {
     label: 'View Ubuntu 22.04 Windows Dual-Boot Guide',
     url: 'https://github.com/aero-modelling-iitbhu/Winter_Camp_2026/blob/main/installations/ubuntu_2204_windows_dual_boot_winter_camp.md',
   },
+  ubuntuWindowsArm: {
+    label: 'View Ubuntu 22.04 Windows ARM (WSL2) Guide',
+    url: 'https://github.com/aero-modelling-iitbhu/Winter_Camp_2026/blob/main/installations/ubuntu_2204_windows_arm_wsl2_winter_camp.md',
+  },
   ubuntuMac: {
     label: 'View Ubuntu 22.04 Setup for Mac',
     url: 'https://github.com/aero-modelling-iitbhu/Winter_Camp_2026/blob/main/installations/mac_ubuntu_setup_winter_camp.md',

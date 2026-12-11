@@ -2,14 +2,16 @@ import {
   CalendarClock,
   CheckCircle2,
   ChevronRight,
+  ExternalLink,
   FileDown,
   Info,
   Lightbulb,
   Star,
+  Target,
   Wrench,
 } from 'lucide-react';
 import { TaskPageContent } from '../content/types';
-import { InlineMarkdown } from './MarkdownRenderer';
+import { InlineMarkdown, MarkdownRenderer } from './MarkdownRenderer';
 
 /** Alternating accents so neighbouring sub-tasks are easy to tell apart. */
 const SUBTASK_ACCENTS = [
@@ -78,6 +80,42 @@ export function TaskDetail({ task }: { task: TaskPageContent }) {
           <p className="text-base leading-relaxed text-[color:var(--text-33465f)] sm:text-lg">
             <InlineMarkdown text={task.summary} />
           </p>
+          {task.images && (
+            <div className={`grid grid-cols-1 gap-4 ${task.images.length > 1 ? 'sm:grid-cols-2' : ''}`}>
+              {task.images.map((image) => (
+                <figure key={image.src} className="mx-auto w-full max-w-lg">
+                  <a href={image.src} target="_blank" rel="noopener noreferrer">
+                    <img
+                      src={image.src}
+                      alt={image.alt}
+                      loading="lazy"
+                      className="w-full rounded-lg border border-[color:var(--border-e5dec9)]"
+                    />
+                  </a>
+                  <figcaption className="mt-2 text-center text-xs text-[color:var(--text-4b5e77)]">
+                    {image.alt}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          )}
+          {task.resources && (
+            <ul className="flex flex-wrap gap-3">
+              {task.resources.map((resource) => (
+                <li key={resource.url}>
+                  <a
+                    href={resource.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-md bg-[color:var(--bg-1e3a5f)] px-4 py-2.5 text-sm font-semibold text-[#FFFCF7] transition-colors hover:bg-[#B8354B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--ring-1e3a5f)]"
+                  >
+                    <span>{resource.label}</span>
+                    <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       </header>
 
@@ -119,6 +157,18 @@ export function TaskDetail({ task }: { task: TaskPageContent }) {
           </section>
         );
       })}
+
+      {task.targets && (
+        <section className="rounded-xl border border-[color:var(--border-e5dec9)] bg-[color:var(--bg-fffcf7)] p-5 sm:p-8">
+          <h3 className="font-display flex items-center gap-2 text-lg font-bold text-[color:var(--text-13243c)]">
+            <Target className="h-5 w-5 text-[color:var(--text-b8354b)]" aria-hidden="true" />
+            {task.targets.title}
+          </h3>
+          <div className="text-sm">
+            <MarkdownRenderer content={task.targets.markdown} />
+          </div>
+        </section>
+      )}
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <aside className="rounded-xl border border-[color:var(--border-e5dec9)] bg-[color:var(--bg-fffcf7)] p-5">

@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { AlertTriangle, Apple, Laptop, ShieldAlert } from 'lucide-react';
+import { AlertTriangle, Apple, Cpu, Laptop, ShieldAlert } from 'lucide-react';
 import { INSTALLATION_GUIDES } from '../../config/setupGuides';
 import { InstallationGuideLink } from './InstallationGuideLink';
 
-type OsChoice = 'windows' | 'macos';
+type OsChoice = 'windows' | 'windowsArm' | 'macos';
 
 const WARNING_POINTS = [
   'Back up your important data.',
@@ -27,7 +27,7 @@ export function OperatingSystemSelector() {
           <div
             role="tablist"
             aria-label="Choose your computer operating system"
-            className="inline-flex rounded-lg border border-[color:var(--border-e5dec9)] bg-[color:var(--bg-f8f5ee)] p-1"
+            className="flex flex-wrap rounded-lg border border-[color:var(--border-e5dec9)] bg-[color:var(--bg-f8f5ee)] p-1"
           >
             <button
               type="button"
@@ -41,6 +41,19 @@ export function OperatingSystemSelector() {
               }`}
             >
               Windows Laptop / PC
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={selectedOs === 'windowsArm'}
+              onClick={() => setSelectedOs('windowsArm')}
+              className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--ring-1e3a5f)] ${
+                selectedOs === 'windowsArm'
+                  ? 'bg-[color:var(--bg-1e3a5f)] text-[#FFFCF7]'
+                  : 'text-[color:var(--text-4b5e77)] hover:text-[color:var(--text-13243c)]'
+              }`}
+            >
+              Windows on ARM
             </button>
             <button
               type="button"
@@ -87,8 +100,8 @@ export function OperatingSystemSelector() {
 
               <div className="space-y-2.5 text-sm leading-relaxed text-[color:var(--text-33465f)]">
                 <p>
-                  If your laptop currently runs Windows, follow our Windows-to-Ubuntu installation
-                  guide.
+                  If your laptop currently runs Windows on an Intel or AMD (x64) processor, follow
+                  our Windows-to-Ubuntu installation guide.
                 </p>
                 <p>
                   The guide explains how to prepare your computer for Ubuntu 22.04, including
@@ -111,10 +124,65 @@ export function OperatingSystemSelector() {
             </div>
           </div>
 
+          {/* Windows on ARM Card */}
+          <div
+            onClick={() => setSelectedOs('windowsArm')}
+            className={`flex flex-col justify-between rounded-xl border-2 p-5 transition-all cursor-pointer ${
+              selectedOs === 'windowsArm'
+                ? 'border-[#DE546A] bg-[color:var(--bg-fdf1f3)]/60 shadow-md shadow-[#DE546A]/10'
+                : 'border-[color:var(--border-e5dec9)] bg-[color:var(--bg-f8f5ee)]/70 opacity-85 hover:opacity-100'
+            }`}
+          >
+            <div className="space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2.5">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[color:var(--bg-13243c)] text-[#F48B9B]">
+                    <Cpu className="h-6 w-6" aria-hidden="true" />
+                  </div>
+                  <h4 className="font-display text-base font-bold text-[color:var(--text-13243c)]">
+                    Windows on ARM
+                  </h4>
+                </div>
+                {selectedOs === 'windowsArm' && (
+                  <span className="rounded-full bg-[#B8354B] px-2.5 py-0.5 text-[11px] font-semibold text-[#FFFCF7]">
+                    Selected
+                  </span>
+                )}
+              </div>
+
+              <div className="space-y-2.5 text-sm leading-relaxed text-[color:var(--text-33465f)]">
+                <p>
+                  If your Windows laptop has an ARM-based processor (Qualcomm Snapdragon), follow
+                  this guide.
+                </p>
+                <p>
+                  It installs Ubuntu 22.04 inside Windows 11 using WSL2. Dual booting Ubuntu 22.04
+                  does not work on Snapdragon laptops.
+                </p>
+              </div>
+
+              <p className="rounded-lg border border-[color:var(--border-e5dec9)] bg-[color:var(--bg-fffcf7)] px-3.5 py-2.5 text-xs leading-relaxed text-[color:var(--text-4b5e77)]">
+                To check your processor, open{' '}
+                <span className="font-semibold text-[color:var(--text-13243c)]">
+                  Settings → System → About
+                </span>
+                . Use this guide only if System type says ARM-based processor.
+              </p>
+            </div>
+
+            <div className="mt-5 pt-4 border-t border-[color:var(--border-e5dec9)]">
+              <InstallationGuideLink
+                label={INSTALLATION_GUIDES.ubuntuWindowsArm.label}
+                url={INSTALLATION_GUIDES.ubuntuWindowsArm.url}
+                variant={selectedOs === 'windowsArm' ? 'primary' : 'secondary'}
+              />
+            </div>
+          </div>
+
           {/* MacBook / macOS Card */}
           <div
             onClick={() => setSelectedOs('macos')}
-            className={`flex flex-col justify-between rounded-xl border-2 p-5 transition-all cursor-pointer ${
+            className={`flex flex-col justify-between lg:col-span-2 rounded-xl border-2 p-5 transition-all cursor-pointer ${
               selectedOs === 'macos'
                 ? 'border-[#DE546A] bg-[color:var(--bg-fdf1f3)]/60 shadow-md shadow-[#DE546A]/10'
                 : 'border-[color:var(--border-e5dec9)] bg-[color:var(--bg-f8f5ee)]/70 opacity-85 hover:opacity-100'

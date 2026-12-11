@@ -438,8 +438,8 @@ export function SetupPage() {
                 a compatible Ubuntu environment.
               </p>
               <p className="font-medium text-[color:var(--text-13243c)]">
-                Choose the instructions based on your computer&apos;s operating system. Do not
-                follow both guides.
+                Choose the instructions based on your computer&apos;s operating system and processor.
+                Follow only one of these guides.
               </p>
             </div>
 

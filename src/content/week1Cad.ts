@@ -22,7 +22,7 @@ const DEADLINES = {
   task1: { short: '5 Dec', full: '5 December 2026, 11:59 PM IST' },
   task2: { short: '7 Dec', full: '7 December 2026, 11:59 PM IST' },
   /** Also the overall deadline for Week 1. */
-  bonus: { short: '9 Dec', full: '9 December 2026, 11:59 PM IST' },
+  bonus: { short: '10 Dec', full: '10 December 2026, 11:59 PM IST' },
 };
 
 /** Submitted for every task, including the bonus. */

@@ -43,10 +43,10 @@ export interface CampConfig {
 export const campSchedule: CampSchedule = {
   campTitle: 'AMC WINTER CAMP 2026',
   campTagline: 'Your First Flight Into Innovation.',
-  campDateRange: 'December 3–23, 2026',
-  campDurationLabel: '21 days',
+  campDateRange: 'December 3–24, 2026',
+  campDurationLabel: '22 days',
   preCampHeroNote: 'Pre-Camp Software Setup: December 1–2',
-  footerLabel: 'AMC Winter Camp 2026 (December 3–23, 2026)',
+  footerLabel: 'AMC Winter Camp 2026 (December 3–24, 2026)',
 };
 
 export const campConfig: CampConfig = {
@@ -67,8 +67,8 @@ export const campConfig: CampConfig = {
       title: 'Computer-Aided Design',
       shortTitle: 'CAD',
       releaseDate: '2026-12-03',
-      endDate: '2026-12-09',
-      dateRange: 'December 3–9, 2026',
+      endDate: '2026-12-10',
+      dateRange: 'December 3–10, 2026',
       released: true,
       roadmapTitle: 'Week 1 — Computer-Aided Design (CAD)',
       description:
@@ -78,10 +78,10 @@ export const campConfig: CampConfig = {
       id: 2,
       title: 'ROS 2',
       shortTitle: 'ROS 2',
-      releaseDate: '2026-12-10',
-      endDate: '2026-12-16',
-      dateRange: 'December 10–16, 2026',
-      released: false,
+      releaseDate: '2026-12-11',
+      endDate: '2026-12-17',
+      dateRange: 'December 11–17, 2026',
+      released: true,
       roadmapTitle: 'Week 2 — ROS 2',
       description:
         'Introduction to robotics software, ROS nodes, topics, communication, simulation and control.',
@@ -90,9 +90,9 @@ export const campConfig: CampConfig = {
       id: 3,
       title: 'Component Selection',
       shortTitle: 'Component Selection',
-      releaseDate: '2026-12-17',
-      endDate: '2026-12-23',
-      dateRange: 'December 17–23, 2026',
+      releaseDate: '2026-12-18',
+      endDate: '2026-12-24',
+      dateRange: 'December 18–24, 2026',
       released: false,
       roadmapTitle: 'Week 3 — Component Selection',
       description:

@@ -15,7 +15,7 @@ function TaskForms({ forms }: { forms: TaskSubmissionForm[] }) {
       <ul className="grid grid-cols-1 gap-4 md:grid-cols-3">
         {forms.map((form) => (
           <li
-            key={form.url}
+            key={form.label}
             className="flex flex-col gap-3 rounded-xl border-2 border-[color:var(--border-1e3a5f)]/20 bg-[color:var(--bg-f8f5ee)] p-5"
           >
             <div>
@@ -24,7 +24,7 @@ function TaskForms({ forms }: { forms: TaskSubmissionForm[] }) {
             </div>
             <p className="flex items-start gap-2 text-xs font-semibold text-[color:var(--text-b8354b)]">
               <CalendarClock className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>Deadline: {form.deadline}</span>
+              <span>Deadline: {form.deadline ?? 'to be announced'}</span>
             </p>
             <p className="text-xs text-[color:var(--text-4b5e77)]">
               Folder name:
@@ -32,15 +32,21 @@ function TaskForms({ forms }: { forms: TaskSubmissionForm[] }) {
                 {form.folderName}
               </code>
             </p>
-            <a
-              href={form.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-auto inline-flex items-center justify-center gap-2 rounded-md bg-[color:var(--bg-1e3a5f)] px-4 py-3 text-sm font-semibold text-[#FFFCF7] transition-colors hover:bg-[#B8354B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--ring-1e3a5f)] focus-visible:ring-offset-2"
-            >
-              <span>Open {form.label} Form</span>
-              <ExternalLink className="h-4 w-4" aria-hidden="true" />
-            </a>
+            {form.url ? (
+              <a
+                href={form.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-auto inline-flex items-center justify-center gap-2 rounded-md bg-[color:var(--bg-1e3a5f)] px-4 py-3 text-sm font-semibold text-[#FFFCF7] transition-colors hover:bg-[#B8354B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--ring-1e3a5f)] focus-visible:ring-offset-2"
+              >
+                <span>Open {form.label} Form</span>
+                <ExternalLink className="h-4 w-4" aria-hidden="true" />
+              </a>
+            ) : (
+              <p className="mt-auto rounded-md border border-dashed border-[color:var(--border-c8bfa8)] px-4 py-3 text-center text-sm font-semibold text-[color:var(--text-4b5e77)]">
+                Form coming soon
+              </p>
+            )}
           </li>
         ))}
       </ul>

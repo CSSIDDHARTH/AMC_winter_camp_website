@@ -1,6 +1,7 @@
 import { WeekId } from '../config/campConfig';
 import { ReleasedWeekContent } from './types';
 import { week1CadContent } from './week1Cad';
+import { week2RosContent } from './week2Ros';
 
 /**
  * Content registry for released weeks.
@@ -12,6 +13,7 @@ import { week1CadContent } from './week1Cad';
  */
 const weekContentRegistry: Partial<Record<WeekId, ReleasedWeekContent>> = {
   1: week1CadContent,
+  2: week2RosContent,
 };
 
 export function getWeekContent(weekId: WeekId): ReleasedWeekContent | null {

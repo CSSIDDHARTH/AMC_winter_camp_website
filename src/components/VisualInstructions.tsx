@@ -8,11 +8,13 @@ import {
   CheckCircle2,
   ChevronDown,
   CircleDashed,
+  Code,
   Combine,
   Compass,
   Download,
   Dumbbell,
   ExternalLink,
+  Eye,
   LifeBuoy,
   ListChecks,
   LucideIcon,
@@ -21,8 +23,10 @@ import {
   Rotate3d,
   Route,
   Scissors,
+  SlidersHorizontal,
   Spline,
   SquareDashed,
+  SquareTerminal,
   Type,
   Wrench,
 } from 'lucide-react';
@@ -45,6 +49,10 @@ const ICONS: Record<GuideIcon, LucideIcon> = {
   pattern: CircleDashed,
   text: Type,
   assembly: Combine,
+  terminal: SquareTerminal,
+  vision: Eye,
+  tune: SlidersHorizontal,
+  code: Code,
 };
 
 interface SectionProps {
@@ -202,38 +210,54 @@ export function VisualInstructions({ guide }: { guide: InstructionsGuide }) {
       </section>
 
       <Section id="tutorials" icon={PlayCircle} title="Learning Resources" accent="coral">
-        <h3 className="font-semibold text-[color:var(--text-13243c)]">Watch the tutorial for your software</h3>
+        <h3 className="font-semibold text-[color:var(--text-13243c)]">
+          {tutorials.heading ?? 'Watch the tutorial for your software'}
+        </h3>
         <Text>{tutorials.intro}</Text>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          {tutorials.items.map((video) => (
-            <a
-              key={video.url}
-              href={video.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex flex-col overflow-hidden rounded-lg border border-[color:var(--border-e5dec9)] bg-[color:var(--bg-f8f5ee)] transition-colors hover:border-[#DE546A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--ring-1e3a5f)]"
-            >
-              <span className="flex items-center justify-center bg-[color:var(--bg-13243c)] py-8">
-                <PlayCircle
-                  className="h-14 w-14 text-[#F48B9B] transition-transform group-hover:scale-110"
-                  strokeWidth={1.5}
-                  aria-hidden="true"
-                />
-              </span>
-              <span className="flex flex-1 flex-col gap-2 p-4">
-                <span className="flex flex-wrap items-center gap-2">
-                  <span className="font-semibold text-[color:var(--text-13243c)]">{video.software}</span>
-                  <span className="rounded-full bg-[color:var(--bg-fdf1f3)] px-2.5 py-0.5 text-xs font-semibold text-[color:var(--text-b8354b)]">
-                    {video.tag}
+          {tutorials.items.map((item) => {
+            const Icon = item.icon ? ICONS[item.icon] : PlayCircle;
+            const cardClass =
+              'group flex flex-col overflow-hidden rounded-lg border border-[color:var(--border-e5dec9)] bg-[color:var(--bg-f8f5ee)]';
+            const body = (
+              <>
+                <span className="flex items-center justify-center bg-[color:var(--bg-13243c)] py-8">
+                  <Icon
+                    className={`h-14 w-14 text-[#F48B9B] ${item.url ? 'transition-transform group-hover:scale-110' : ''}`}
+                    strokeWidth={1.5}
+                    aria-hidden="true"
+                  />
+                </span>
+                <span className="flex flex-1 flex-col gap-2 p-4">
+                  <span className="flex flex-wrap items-center gap-2">
+                    <span className="font-semibold text-[color:var(--text-13243c)]">{item.software}</span>
+                    <span className="rounded-full bg-[color:var(--bg-fdf1f3)] px-2.5 py-0.5 text-xs font-semibold text-[color:var(--text-b8354b)]">
+                      {item.tag}
+                    </span>
+                  </span>
+                  <span className="flex items-start justify-between gap-3 text-sm text-[color:var(--text-4b5e77)]">
+                    <span>{item.title}</span>
+                    {item.url && <ExternalLink className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />}
                   </span>
                 </span>
-                <span className="flex items-start justify-between gap-3 text-sm text-[color:var(--text-4b5e77)]">
-                  <span>{video.title}</span>
-                  <ExternalLink className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-                </span>
-              </span>
-            </a>
-          ))}
+              </>
+            );
+            return item.url ? (
+              <a
+                key={item.software}
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${cardClass} transition-colors hover:border-[#DE546A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--ring-1e3a5f)]`}
+              >
+                {body}
+              </a>
+            ) : (
+              <div key={item.software} className={`${cardClass} border-dashed`}>
+                {body}
+              </div>
+            );
+          })}
         </div>
       </Section>
 
@@ -258,7 +282,9 @@ export function VisualInstructions({ guide }: { guide: InstructionsGuide }) {
                   )}
                 </p>
               </div>
-              <p className="flex-1 text-sm leading-relaxed text-[color:var(--text-33465f)]">{item.text}</p>
+              <p className="flex-1 text-sm leading-relaxed text-[color:var(--text-33465f)]">
+                <InlineMarkdown text={item.text} />
+              </p>
               {item.taskSlug && (
                 <Link
                   to={`${tasksPath}/${item.taskSlug}`}
@@ -289,35 +315,43 @@ export function VisualInstructions({ guide }: { guide: InstructionsGuide }) {
                 </span>
                 <div>
                   <h3 className="text-sm font-semibold text-[color:var(--text-13243c)]">{tool.name}</h3>
-                  {tool.alias && <p className="text-xs text-[color:var(--text-5a6c84)]">{tool.alias}</p>}
-                  <p className="mt-1 text-sm leading-relaxed text-[color:var(--text-33465f)]">{tool.use}</p>
+                  {tool.alias && (
+                    <p className="text-xs text-[color:var(--text-5a6c84)]">
+                      <InlineMarkdown text={tool.alias} />
+                    </p>
+                  )}
+                  <p className="mt-1 text-sm leading-relaxed text-[color:var(--text-33465f)]">
+                    <InlineMarkdown text={tool.use} />
+                  </p>
                 </div>
               </li>
             );
           })}
         </ul>
-        <div className="rounded-lg border border-dashed border-[color:var(--border-c8bfa8)] p-4">
-          <h3 className="flex items-center gap-2 text-sm font-semibold text-[color:var(--text-13243c)]">
-            <Compass className="h-4 w-4 text-[color:var(--text-b8354b)]" aria-hidden="true" />
-            Optional: explore further
-          </h3>
-          <p className="mt-1 text-sm text-[color:var(--text-4b5e77)]">{explore.intro}</p>
-          <ul className="mt-3 flex flex-wrap gap-2">
-            {explore.links.map((link) => (
-              <li key={link.url}>
-                <a
-                  href={link.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-md border border-[color:var(--border-e5dec9)] bg-[color:var(--bg-f8f5ee)] px-3 py-2 text-sm font-medium text-[color:var(--text-1e3a5f)] transition-colors hover:border-[#DE546A]"
-                >
-                  {link.label}
-                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
+        {explore && (
+          <div className="rounded-lg border border-dashed border-[color:var(--border-c8bfa8)] p-4">
+            <h3 className="flex items-center gap-2 text-sm font-semibold text-[color:var(--text-13243c)]">
+              <Compass className="h-4 w-4 text-[color:var(--text-b8354b)]" aria-hidden="true" />
+              Optional: explore further
+            </h3>
+            <p className="mt-1 text-sm text-[color:var(--text-4b5e77)]">{explore.intro}</p>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {explore.links.map((link) => (
+                <li key={link.url}>
+                  <a
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-md border border-[color:var(--border-e5dec9)] bg-[color:var(--bg-f8f5ee)] px-3 py-2 text-sm font-medium text-[color:var(--text-1e3a5f)] transition-colors hover:border-[#DE546A]"
+                  >
+                    {link.label}
+                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </Section>
 
       <Section id="workflow" icon={BookOpen} title="How to Complete Each Task">
@@ -377,7 +411,9 @@ export function VisualInstructions({ guide }: { guide: InstructionsGuide }) {
                   aria-hidden="true"
                 />
               </summary>
-              <p className="px-4 pb-4 text-sm leading-relaxed text-[color:var(--text-33465f)]">{item.fix}</p>
+              <p className="px-4 pb-4 text-sm leading-relaxed text-[color:var(--text-33465f)]">
+                <InlineMarkdown text={item.fix} />
+              </p>
             </details>
           ))}
         </div>
