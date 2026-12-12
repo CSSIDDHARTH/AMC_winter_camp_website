@@ -25,6 +25,7 @@ const SHEETS = {
 };
 
 const LEARNING = {
+  cvNotebook: 'https://github.com/aero-modelling-iitbhu/Winter_Camp_2026/blob/main/week%202/OpenCV_with_intro.ipynb',
   slides: 'https://canva.link/gmheqpm5c9l25pl',
   python: 'https://github.com/aero-modelling-iitbhu/Winter_Camp_2026/blob/main/installations/basics_of_python.ipynb',
   cv: `${REPO}/blob/main/tasks/task1/LEARN_CV.md`,
@@ -104,14 +105,27 @@ const instructionsGuide: InstructionsGuide = {
         url: LEARNING.ros,
         icon: 'terminal',
       },
-      {
-        software: 'Session Slides',
-        tag: 'Presentation',
-        title: 'The slides from the Week 2 session.',
-        url: LEARNING.slides,
-        icon: 'learn',
-      },
     ],
+    sessionMaterials: {
+      heading: 'Session materials',
+      intro: 'Used in the live session. Optional, but useful for revision.',
+      items: [
+        {
+          software: 'Session Slides',
+          tag: 'Presentation',
+          title: 'The slides from the Week 2 session.',
+          url: LEARNING.slides,
+          icon: 'learn',
+        },
+        {
+          software: 'OpenCV Notebook',
+          tag: 'Session notebook',
+          title: 'The notebook used to explain computer vision in the session.',
+          url: LEARNING.cvNotebook,
+          icon: 'vision',
+        },
+      ],
+    },
   },
   practice: {
     items: [

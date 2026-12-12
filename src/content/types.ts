@@ -52,6 +52,12 @@ export interface InstructionsGuide {
     intro: string;
     /** Leave `url` blank until the material is ready; the card shows "coming soon". */
     items: { software: string; tag: string; title: string; url: string; icon?: GuideIcon }[];
+    /** A second group shown below the main cards, such as slides from a live session. */
+    sessionMaterials?: {
+      heading: string;
+      intro: string;
+      items: { software: string; tag: string; title: string; url: string; icon?: GuideIcon }[];
+    };
   };
   practice: {
     items: { when: string; detail?: string; text: string; taskSlug?: string }[];

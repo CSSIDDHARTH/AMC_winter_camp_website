@@ -109,6 +109,49 @@ export function VisualInstructions({ guide }: { guide: InstructionsGuide }) {
   const { weekId } = useParams<{ weekId: string }>();
   const tasksPath = `/week/${weekId}/tasks`;
   const { installation, prerequisites, tutorials, practice, tools, explore, workflow } = guide;
+  const renderTutorialCard = (item: (typeof tutorials.items)[number]) => {
+    const Icon = item.icon ? ICONS[item.icon] : PlayCircle;
+    const cardClass =
+      'group flex flex-col overflow-hidden rounded-lg border border-[color:var(--border-e5dec9)] bg-[color:var(--bg-f8f5ee)]';
+    const body = (
+      <>
+        <span className="flex items-center justify-center bg-[color:var(--bg-13243c)] py-8">
+          <Icon
+            className={`h-14 w-14 text-[#F48B9B] ${item.url ? 'transition-transform group-hover:scale-110' : ''}`}
+            strokeWidth={1.5}
+            aria-hidden="true"
+          />
+        </span>
+        <span className="flex flex-1 flex-col gap-2 p-4">
+          <span className="flex flex-wrap items-center gap-2">
+            <span className="font-semibold text-[color:var(--text-13243c)]">{item.software}</span>
+            <span className="rounded-full bg-[color:var(--bg-fdf1f3)] px-2.5 py-0.5 text-xs font-semibold text-[color:var(--text-b8354b)]">
+              {item.tag}
+            </span>
+          </span>
+          <span className="flex items-start justify-between gap-3 text-sm text-[color:var(--text-4b5e77)]">
+            <span>{item.title}</span>
+            {item.url && <ExternalLink className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />}
+          </span>
+        </span>
+      </>
+    );
+    return item.url ? (
+      <a
+        key={item.software}
+        href={item.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={`${cardClass} transition-colors hover:border-[#DE546A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--ring-1e3a5f)]`}
+      >
+        {body}
+      </a>
+    ) : (
+      <div key={item.software} className={`${cardClass} border-dashed`}>
+        {body}
+      </div>
+    );
+  };
 
   return (
     <div className="space-y-6">
@@ -214,51 +257,16 @@ export function VisualInstructions({ guide }: { guide: InstructionsGuide }) {
           {tutorials.heading ?? 'Watch the tutorial for your software'}
         </h3>
         <Text>{tutorials.intro}</Text>
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          {tutorials.items.map((item) => {
-            const Icon = item.icon ? ICONS[item.icon] : PlayCircle;
-            const cardClass =
-              'group flex flex-col overflow-hidden rounded-lg border border-[color:var(--border-e5dec9)] bg-[color:var(--bg-f8f5ee)]';
-            const body = (
-              <>
-                <span className="flex items-center justify-center bg-[color:var(--bg-13243c)] py-8">
-                  <Icon
-                    className={`h-14 w-14 text-[#F48B9B] ${item.url ? 'transition-transform group-hover:scale-110' : ''}`}
-                    strokeWidth={1.5}
-                    aria-hidden="true"
-                  />
-                </span>
-                <span className="flex flex-1 flex-col gap-2 p-4">
-                  <span className="flex flex-wrap items-center gap-2">
-                    <span className="font-semibold text-[color:var(--text-13243c)]">{item.software}</span>
-                    <span className="rounded-full bg-[color:var(--bg-fdf1f3)] px-2.5 py-0.5 text-xs font-semibold text-[color:var(--text-b8354b)]">
-                      {item.tag}
-                    </span>
-                  </span>
-                  <span className="flex items-start justify-between gap-3 text-sm text-[color:var(--text-4b5e77)]">
-                    <span>{item.title}</span>
-                    {item.url && <ExternalLink className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />}
-                  </span>
-                </span>
-              </>
-            );
-            return item.url ? (
-              <a
-                key={item.software}
-                href={item.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`${cardClass} transition-colors hover:border-[#DE546A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--ring-1e3a5f)]`}
-              >
-                {body}
-              </a>
-            ) : (
-              <div key={item.software} className={`${cardClass} border-dashed`}>
-                {body}
-              </div>
-            );
-          })}
-        </div>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">{tutorials.items.map(renderTutorialCard)}</div>
+        {tutorials.sessionMaterials && (
+          <>
+            <h3 className="mt-8 font-semibold text-[color:var(--text-13243c)]">{tutorials.sessionMaterials.heading}</h3>
+            <Text>{tutorials.sessionMaterials.intro}</Text>
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              {tutorials.sessionMaterials.items.map(renderTutorialCard)}
+            </div>
+          </>
+        )}
       </Section>
 
       <Section id="practise" icon={Dumbbell} title="Practise in this order">
