@@ -25,6 +25,8 @@ const SHEETS = {
 };
 
 const LEARNING = {
+  slides: 'https://canva.link/gmheqpm5c9l25pl',
+  python: 'https://github.com/aero-modelling-iitbhu/Winter_Camp_2026/blob/main/installations/basics_of_python.ipynb',
   cv: `${REPO}/blob/main/tasks/task1/LEARN_CV.md`,
   pid: `${REPO}/blob/main/tasks/task2/LEARN_PID.md`,
   ros: `${REPO}/blob/main/tasks/ROS2_BASICS.md`,
@@ -75,6 +77,13 @@ const instructionsGuide: InstructionsGuide = {
     intro: 'Read each sheet before its task. They explain the ideas from the beginning.',
     items: [
       {
+        software: 'Python Basics',
+        tag: 'Start here',
+        title: 'A notebook for students who know basic C: variables, conditions, loops and lists.',
+        url: LEARNING.python,
+        icon: 'code',
+      },
+      {
         software: 'Computer Vision',
         tag: 'Task 1',
         title: 'Images, HSV colours, masks and contours with OpenCV.',
@@ -94,6 +103,13 @@ const instructionsGuide: InstructionsGuide = {
         title: 'What ROS 2 is: nodes, topics, publishers, subscribers, and state machines for Task 3B.',
         url: LEARNING.ros,
         icon: 'terminal',
+      },
+      {
+        software: 'Session Slides',
+        tag: 'Presentation',
+        title: 'The slides from the Week 2 session.',
+        url: LEARNING.slides,
+        icon: 'learn',
       },
     ],
   },
