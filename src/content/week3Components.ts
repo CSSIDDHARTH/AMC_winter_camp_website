@@ -24,6 +24,8 @@ const DOCS = {
   handbook: `${BASE}/task1_electronic_components_handbook.md`,
   theory: `${BASE}/task2_runway_theory.md`,
   runway: `${BASE}/task2_project_runway.md`,
+  // `/raw/` downloads the file: GitHub cannot preview PowerPoint files.
+  slides: `${BASE.replace('/blob/', '/raw/')}/AMC_Winter_Camp26_Week3_Presentation.pptx`,
 };
 
 // ---------------------------------------------------------------------------
@@ -69,6 +71,19 @@ const instructionsGuide: InstructionsGuide = {
         icon: 'build',
       },
     ],
+    sessionMaterials: {
+      heading: 'Session materials',
+      intro: 'Used in the live session. Optional, but useful for revision.',
+      items: [
+        {
+          software: 'Session Slides',
+          tag: 'Presentation',
+          title: 'The slides from the Week 3 session. Downloads a PowerPoint file.',
+          url: DOCS.slides,
+          icon: 'learn',
+        },
+      ],
+    },
   },
   practice: {
     items: [
