@@ -93,7 +93,7 @@ export const campConfig: CampConfig = {
       releaseDate: '2026-12-18',
       endDate: '2026-12-24',
       dateRange: 'December 18–24, 2026',
-      released: false,
+      released: true,
       roadmapTitle: 'Week 3 — Component Selection',
       description:
         'Understanding and selecting engineering components, with a focus on UAV systems, component compatibility and design trade-offs.',

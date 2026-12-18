@@ -44,8 +44,10 @@ export interface InstructionsGuide {
     /** Section id on this page. Omit to link to the Tasks tab. */
     anchor?: string;
   }[];
-  installation: { text: string; linkLabel: string; linkUrl: string; footnote: string };
-  prerequisites: { intro: string; items: string[] };
+  /** Leave out for a week that needs no software. */
+  installation?: { text: string; linkLabel: string; linkUrl: string; footnote: string };
+  /** Leave out when there is nothing to check first. */
+  prerequisites?: { intro: string; items: string[] };
   tutorials: {
     /** Defaults to the video tutorial heading. */
     heading?: string;
@@ -73,7 +75,8 @@ export interface InstructionsGuide {
     steps: { title: string; text: string }[];
     checks: string[];
   };
-  troubleshooting: { items: { problem: string; fix: string }[]; help: string };
+  /** Leave out until there are known problems to list. */
+  troubleshooting?: { items: { problem: string; fix: string }[]; help: string };
 }
 
 export interface WeekInstructionsContent {
@@ -90,6 +93,8 @@ export interface WeekInstructionsContent {
 }
 
 export interface SubtaskContent {
+  /** Word on the badge above the code. Defaults to "Task". */
+  prefix?: string;
   code: string;
   title: string;
   steps: string[];
@@ -134,7 +139,8 @@ export interface TaskSubmissionForm {
   title: string;
   /** Leave out until announced. */
   deadline?: string;
-  folderName: string;
+  /** Leave out when answers are not uploaded in a folder. */
+  folderName?: string;
   /** Leave blank until the form is ready. */
   url: string;
 }

@@ -208,49 +208,53 @@ export function VisualInstructions({ guide }: { guide: InstructionsGuide }) {
         </p>
       </header>
 
-      <Section id="installation" icon={Download} title="Software Installation">
-        <Text>{installation.text}</Text>
-        <a
-          href={installation.linkUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-2 rounded-md bg-[color:var(--bg-1e3a5f)] px-5 py-3 text-sm font-semibold text-[#FFFCF7] transition-colors hover:bg-[#B8354B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--ring-1e3a5f)]"
-        >
-          <span>{installation.linkLabel}</span>
-          <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
-        </a>
-        <p className="text-sm text-[color:var(--text-4b5e77)]">
-          <InlineMarkdown text={installation.footnote} />
-        </p>
-      </Section>
+      {installation && (
+        <Section id="installation" icon={Download} title="Software Installation">
+          <Text>{installation.text}</Text>
+          <a
+            href={installation.linkUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 rounded-md bg-[color:var(--bg-1e3a5f)] px-5 py-3 text-sm font-semibold text-[#FFFCF7] transition-colors hover:bg-[#B8354B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--ring-1e3a5f)]"
+          >
+            <span>{installation.linkLabel}</span>
+            <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+          </a>
+          <p className="text-sm text-[color:var(--text-4b5e77)]">
+            <InlineMarkdown text={installation.footnote} />
+          </p>
+        </Section>
+      )}
 
-      <section
-        id="prerequisites"
-        aria-labelledby="prerequisites-heading"
-        className="scroll-mt-24 rounded-xl border border-[color:var(--border-a9cdb5)] bg-[color:var(--bg-f0f8f2)] p-5 sm:p-8"
-      >
-        <h2
-          id="prerequisites-heading"
-          className="font-display flex items-center gap-2 text-lg font-bold text-[color:var(--text-1f5133)] sm:text-xl"
+      {prerequisites && (
+        <section
+          id="prerequisites"
+          aria-labelledby="prerequisites-heading"
+          className="scroll-mt-24 rounded-xl border border-[color:var(--border-a9cdb5)] bg-[color:var(--bg-f0f8f2)] p-5 sm:p-8"
         >
-          <ListChecks className="h-5 w-5" aria-hidden="true" />
-          Prerequisites
-        </h2>
-        <p className="mt-3 leading-relaxed text-[color:var(--text-33465f)]">{prerequisites.intro}</p>
-        <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-          {prerequisites.items.map((item) => (
-            <li
-              key={item}
-              className="flex items-start gap-3 rounded-lg border border-[color:var(--border-cfe3d5)] bg-[color:var(--bg-fffcf7)] p-3 text-sm leading-relaxed text-[color:var(--text-33465f)]"
-            >
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[color:var(--text-2f7d4f)]" aria-hidden="true" />
-              <span>
-                <InlineMarkdown text={item} />
-              </span>
-            </li>
-          ))}
-        </ul>
-      </section>
+          <h2
+            id="prerequisites-heading"
+            className="font-display flex items-center gap-2 text-lg font-bold text-[color:var(--text-1f5133)] sm:text-xl"
+          >
+            <ListChecks className="h-5 w-5" aria-hidden="true" />
+            Prerequisites
+          </h2>
+          <p className="mt-3 leading-relaxed text-[color:var(--text-33465f)]">{prerequisites.intro}</p>
+          <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {prerequisites.items.map((item) => (
+              <li
+                key={item}
+                className="flex items-start gap-3 rounded-lg border border-[color:var(--border-cfe3d5)] bg-[color:var(--bg-fffcf7)] p-3 text-sm leading-relaxed text-[color:var(--text-33465f)]"
+              >
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[color:var(--text-2f7d4f)]" aria-hidden="true" />
+                <span>
+                  <InlineMarkdown text={item} />
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <Section id="tutorials" icon={PlayCircle} title="Learning Resources" accent="coral">
         <h3 className="font-semibold text-[color:var(--text-13243c)]">
@@ -404,31 +408,33 @@ export function VisualInstructions({ guide }: { guide: InstructionsGuide }) {
         </div>
       </Section>
 
-      <Section id="troubleshooting" icon={LifeBuoy} title="Troubleshooting" accent="coral">
-        <p className="text-sm text-[color:var(--text-4b5e77)]">Select a problem to see what to try.</p>
-        <div className="space-y-2">
-          {guide.troubleshooting.items.map((item) => (
-            <details
-              key={item.problem}
-              className="group rounded-lg border border-[color:var(--border-e5dec9)] bg-[color:var(--bg-f8f5ee)] open:border-[#DE546A]/50 open:bg-[color:var(--bg-fffcf7)]"
-            >
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-lg px-4 py-3 text-sm font-semibold text-[color:var(--text-13243c)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--ring-1e3a5f)] [&::-webkit-details-marker]:hidden">
-                {item.problem}
-                <ChevronDown
-                  className="h-4 w-4 shrink-0 text-[color:var(--text-b8354b)] transition-transform group-open:rotate-180"
-                  aria-hidden="true"
-                />
-              </summary>
-              <p className="px-4 pb-4 text-sm leading-relaxed text-[color:var(--text-33465f)]">
-                <InlineMarkdown text={item.fix} />
-              </p>
-            </details>
-          ))}
-        </div>
-        <p className="text-sm leading-relaxed text-[color:var(--text-33465f)]">
-          <InlineMarkdown text={guide.troubleshooting.help} />
-        </p>
-      </Section>
+      {guide.troubleshooting && (
+        <Section id="troubleshooting" icon={LifeBuoy} title="Troubleshooting" accent="coral">
+          <p className="text-sm text-[color:var(--text-4b5e77)]">Select a problem to see what to try.</p>
+          <div className="space-y-2">
+            {guide.troubleshooting.items.map((item) => (
+              <details
+                key={item.problem}
+                className="group rounded-lg border border-[color:var(--border-e5dec9)] bg-[color:var(--bg-f8f5ee)] open:border-[#DE546A]/50 open:bg-[color:var(--bg-fffcf7)]"
+              >
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-lg px-4 py-3 text-sm font-semibold text-[color:var(--text-13243c)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--ring-1e3a5f)] [&::-webkit-details-marker]:hidden">
+                  {item.problem}
+                  <ChevronDown
+                    className="h-4 w-4 shrink-0 text-[color:var(--text-b8354b)] transition-transform group-open:rotate-180"
+                    aria-hidden="true"
+                  />
+                </summary>
+                <p className="px-4 pb-4 text-sm leading-relaxed text-[color:var(--text-33465f)]">
+                  <InlineMarkdown text={item.fix} />
+                </p>
+              </details>
+            ))}
+          </div>
+          <p className="text-sm leading-relaxed text-[color:var(--text-33465f)]">
+            <InlineMarkdown text={guide.troubleshooting.help} />
+          </p>
+        </Section>
+      )}
 
       <div className="flex justify-end">
         <Link

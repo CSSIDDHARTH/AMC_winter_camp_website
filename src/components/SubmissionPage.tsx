@@ -26,12 +26,14 @@ function TaskForms({ forms }: { forms: TaskSubmissionForm[] }) {
               <CalendarClock className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>Deadline: {form.deadline ?? 'to be announced'}</span>
             </p>
-            <p className="text-xs text-[color:var(--text-4b5e77)]">
-              Folder name:
-              <code className="mt-1 block font-mono break-all text-[color:var(--text-1e3a5f)]">
-                {form.folderName}
-              </code>
-            </p>
+            {form.folderName && (
+              <p className="text-xs text-[color:var(--text-4b5e77)]">
+                Folder name:
+                <code className="mt-1 block font-mono break-all text-[color:var(--text-1e3a5f)]">
+                  {form.folderName}
+                </code>
+              </p>
+            )}
             {form.url ? (
               <a
                 href={form.url}

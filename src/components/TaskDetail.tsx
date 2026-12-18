@@ -133,11 +133,13 @@ export function TaskDetail({ task }: { task: TaskPageContent }) {
                 aria-hidden="true"
                 className={`font-display flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-lg leading-none text-[#FFFCF7] ${accent.badge}`}
               >
-                <span className="text-xs font-semibold uppercase tracking-wider">Task</span>
+                <span className="text-xs font-semibold uppercase tracking-wider">{subtask.prefix ?? 'Task'}</span>
                 <span className="mt-1 text-xl font-extrabold">{subtask.code}</span>
               </span>
               <h3 id={headingId} className="font-display text-lg font-bold text-[color:var(--text-13243c)] sm:text-xl">
-                <span className="sr-only">Task {subtask.code}: </span>
+                <span className="sr-only">
+                  {subtask.prefix ?? 'Task'} {subtask.code}:{' '}
+                </span>
                 {subtask.title}
               </h3>
             </div>
