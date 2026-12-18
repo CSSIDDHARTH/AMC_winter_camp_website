@@ -9,7 +9,7 @@ import type { InstructionsGuide, ReleasedWeekContent, TaskPageContent } from './
  * remain the full reference. If a question or point value changes there, update it
  * here too.
  *
- * TODO (coordinators): deadlines.
+ * Deadlines are set in DEADLINES below.
  */
 
 const BASE = 'https://github.com/aero-modelling-iitbhu/Winter_Camp_2026/blob/main/week%203';
@@ -24,6 +24,17 @@ const DOCS = {
   handbook: `${BASE}/task1_electronic_components_handbook.md`,
   theory: `${BASE}/task2_runway_theory.md`,
   runway: `${BASE}/task2_project_runway.md`,
+};
+
+// ---------------------------------------------------------------------------
+// Deadlines (end of day, IST)
+// ---------------------------------------------------------------------------
+
+const DEADLINES = {
+  task1: { short: '20 Dec', full: '20 December 2026, 11:59 PM IST' },
+  mission1: { short: '22 Dec', full: '22 December 2026, 11:59 PM IST' },
+  /** Also the overall deadline for Week 3. */
+  mission2: { short: '24 Dec', full: '24 December 2026, 11:59 PM IST' },
 };
 
 // ---------------------------------------------------------------------------
@@ -124,6 +135,7 @@ const taskOne: TaskPageContent = {
   slug: 'task-1',
   label: 'Task 1',
   title: 'Drone Electronics Handbook and Quiz',
+  deadline: DEADLINES.task1,
   isOptional: false,
   skills: ['Drone electronics', 'Reading technical text', 'Self-checking'],
   summary:
@@ -161,6 +173,10 @@ const taskTwo: TaskPageContent = {
   label: 'Task 2',
   title: 'Project Runway',
   isOptional: false,
+  deadline: {
+    short: DEADLINES.mission2.short,
+    full: `Mission 1 by ${DEADLINES.mission1.full}; Mission 2 by ${DEADLINES.mission2.full}`,
+  },
   skills: ['Electronic components', 'Sensors', 'Reading circuit layouts', 'Troubleshooting'],
   summary:
     'The Aeronautics Engineering Team has built a miniature smart runway. It guides a model aircraft, detects whether the runway is occupied, and alerts the control tower. They gave you a sample runway to learn from, but their newer design has a fault: **one component has been wrongly chosen for its job.** There are **two missions, worth 50 points each, 100 in total**.',
@@ -177,7 +193,7 @@ const taskTwo: TaskPageContent = {
     {
       prefix: 'Mission',
       code: '1',
-      title: 'Read the runway layout (50 points)',
+      title: `Read the runway layout (50 points, due ${DEADLINES.mission1.short})`,
       steps: [
         'Study the layout for Mission 1. Assume the runway is in a **dark environment** and the aircraft are **exactly as shown**.',
         'Which of the four IR sensors (**P1, P2, P3 and P4**) detect an aircraft?',
@@ -189,7 +205,7 @@ const taskTwo: TaskPageContent = {
     {
       prefix: 'Mission',
       code: '2',
-      title: 'Find the fault (50 points)',
+      title: `Find the fault (50 points, due ${DEADLINES.mission2.short})`,
       steps: [
         'You are the **troubleshooting engineer**. Study the runway design and its numbered component positions.',
         'Which electronic component has been **incorrectly selected**?',
@@ -242,7 +258,7 @@ const evaluationCriteria = `
 // ---------------------------------------------------------------------------
 
 const submissionGuidelines = `
-Complete the **Week 3 quiz** for Task 1, then answer **each mission of Task 2** in its own form below. Each form asks for your name, roll number, branch and institute email ID. Deadlines will be announced here.
+Complete the **Week 3 quiz** for Task 1, then answer **each mission of Task 2** in its own form below. Each form asks for your name, roll number, branch and institute email ID. The overall Week 3 deadline is **${DEADLINES.mission2.full}**.
 `;
 
 export const week3ComponentsContent: ReleasedWeekContent = {
@@ -270,12 +286,12 @@ export const week3ComponentsContent: ReleasedWeekContent = {
       'Task 1: the Week 3 quiz.',
       'Task 2: your answers to Mission 1 and Mission 2, in one form each.',
     ],
-    deadlineText: 'To be announced',
+    deadlineText: `Overall: ${DEADLINES.mission2.full}`,
     formUrl: '', // Unused: each task has its own form in `taskForms`.
     taskForms: [
-      { label: 'Task 1', title: taskOne.title, url: FORMS.quiz },
-      { label: 'Task 2: Mission 1', title: 'Runway Sensor Investigation', url: FORMS.mission1 },
-      { label: 'Task 2: Mission 2', title: 'Runway Troubleshooting Challenge', url: FORMS.mission2 },
+      { label: 'Task 1', title: taskOne.title, deadline: DEADLINES.task1.full, url: FORMS.quiz },
+      { label: 'Task 2: Mission 1', title: 'Runway Sensor Investigation', deadline: DEADLINES.mission1.full, url: FORMS.mission1 },
+      { label: 'Task 2: Mission 2', title: 'Runway Troubleshooting Challenge', deadline: DEADLINES.mission2.full, url: FORMS.mission2 },
     ],
   },
 };
